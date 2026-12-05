@@ -49,16 +49,16 @@ does.
 
 ### Exceptions
 
-- **Known issuers** (USDC, EURC, USDT, PYUSD, USDG, JitoSOL, mSOL, Wormhole WETH, wSOL and SKR by mint
+- Known issuers (USDC, EURC, USDT, PYUSD, USDG, JitoSOL, mSOL, Wormhole WETH, wSOL and SKR by mint
   address; xStocks by Backed's mint, freeze and delegate keys; other tokenized stocks by their Coingecko
   category). For these, authority and extension findings are shown as information. Tickers are never
   trusted. The authorities were checked on-chain on 2026-12-05.
-- **Holder lists** leave out pool vaults, bonding curves and the incinerator before anything is summed.
+- Holder lists leave out pool vaults, bonding curves and the incinerator before anything is summed.
   Coingecko's own top-10 figure includes them, so when Wary has only that figure it can warn but not fail.
-- **Coingecko-listed tokens trading for 30+ days** can only get a warning for concentration, because
+- Coingecko-listed tokens trading for 30+ days can only get a warning for concentration, because
   exchange wallets inflate it (**judgment**).
-- **Tokens still on a launchpad curve** skip the liquidity, LP-lock, age and holder-count checks.
-- **Concentrated-liquidity pools** (Orca, Raydium CLMM, Meteora DLMM) skip the LP-lock check. Their
+- Tokens still on a launchpad curve skip the liquidity, LP-lock, age and holder-count checks.
+- Concentrated-liquidity pools (Orca, Raydium CLMM, Meteora DLMM) skip the LP-lock check. Their
   positions are NFTs, and BONK's Orca pool reports 0% locked.
 
 ## Swap price check
