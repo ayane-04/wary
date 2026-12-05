@@ -20,6 +20,8 @@ const POOL = 'VY1ZQXjqBwvuWgVfTfhqanJe96GGoQrX7xZZDrWPGiT';
 const WALLET = '4GQeEya6ZTwvXre4Br6ZfDyfe2WQMkcDz2QbkJZazVqS';
 const calls = [
   ['health', '/health', false],
+  ['privacy page', '/privacy', false],
+  ['terms page', '/terms', false],
   ['price (onchain)', `/cg/onchain/simple/networks/solana/token_price/${SKR},${SOL}?include_24hr_price_change=true`],
   ['price (coin)', '/cg/simple/price?ids=seeker,solana&vs_currencies=usd&include_24hr_change=true'],
   ['token info', `/cg/onchain/networks/solana/tokens/${SKR}/info`],
