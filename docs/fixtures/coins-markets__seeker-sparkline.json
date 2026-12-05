@@ -1,0 +1,43 @@
+[
+  {
+    "id": "seeker",
+    "symbol": "skr",
+    "name": "Seeker",
+    "image": "https://coin-images.coingecko.com/coins/images/70974/large/seeker-logo.jpg?1764922774",
+    "current_price": 0.00770949,
+    "market_cap": 57587812,
+    "market_cap_rank": 331,
+    "fully_diluted_valuation": 83034437,
+    "total_volume": 2821268,
+    "high_24h": 0.00879756,
+    "low_24h": 0.00704601,
+    "price_change_24h": -0.001078936142686579,
+    "price_change_percentage_24h": -12.27678,
+    "market_cap_change_24h": -8008730.819524944,
+    "market_cap_change_percentage_24h": -12.20907,
+    "circulating_supply": 7468172312.19557,
+    "total_supply": 10768172309.60557,
+    "max_supply": null,
+    "ath": 0.055818,
+    "ath_change_percentage": -86.18823,
+    "ath_date": "2026-01-21T19:32:20.000Z",
+    "atl": 0.00542271,
+    "atl_change_percentage": 42.17036,
+    "atl_date": "2026-01-20T18:11:35.000Z",
+    "roi": null,
+    "last_updated": "2026-12-05T06:57:56.000Z",
+    "sparkline_in_7d": {
+      "price": [
+        0.009061600534225353,
+        0.009067665587624762,
+        0.009157066285785716,
+        0.009090996203306726,
+        0.009107966007697896,
+        0.009028365468388031
+      ]
+    },
+    "price_change_percentage_1h_in_currency": -0.1317,
+    "price_change_percentage_24h_in_currency": -12.27678,
+    "price_change_percentage_7d_in_currency": -17.1333
+  }
+]

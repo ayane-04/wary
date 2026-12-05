@@ -1,0 +1,38 @@
+{
+  "name": "Tesla",
+  "tickers": [
+    {
+      "base": "0XB2000000000000000000001E800A7F5189430CD0",
+      "target": "0X833589FCD6EDB6E08F4C7C32D4F71B54BDA02913",
+      "market": {
+        "name": "Aero Slipstream (Base)",
+        "identifier": "aero-slipstream-base",
+        "has_trading_incentive": false,
+        "logo": "https://coin-images.coingecko.com/markets/images/22389/small/open-uri20261023-5890-hp7ph9.?1792721835"
+      },
+      "last": 409.3761776621,
+      "volume": 12454.08012305,
+      "converted_last": {
+        "btc": 0.00908272,
+        "eth": 0.29089446,
+        "usd": 408.83
+      },
+      "converted_volume": {
+        "btc": 113.117,
+        "eth": 3623,
+        "usd": 5091642
+      },
+      "bid_ask_spread_percentage": 0.607877,
+      "timestamp": "2026-12-05T06:56:45+00:00",
+      "last_traded_at": "2026-12-05T06:56:45+00:00",
+      "last_fetch_at": "2026-12-05T06:56:50+00:00",
+      "is_anomaly": false,
+      "is_stale": false,
+      "trade_url": null,
+      "token_info_url": null,
+      "coin_id": "tesla-coinbase-tokenized-stocks",
+      "target_coin_id": "usd-coin",
+      "coin_mcap_usd": 2497342.74637166
+    }
+  ]
+}

@@ -1,0 +1,592 @@
+{
+  "generated_at": "2026-12-05T06:58:47.392Z",
+  "source": "pro-api.coingecko.com (hackathon Analyst-equivalent key); trimmed",
+  "context": {
+    "skrPool": "VY1ZQXjqBwvuWgVfTfhqanJe96GGoQrX7xZZDrWPGiT",
+    "liqPool": "6QBZTrQjWFe5o57yVivdHbjizXoWRV4pw5nZ9iCSgBby",
+    "riskyMint": "5sMZS5hb99Z2k2dPQ2DgG3YdnxNytMwcfqz7YLhpgqsQ",
+    "wallet": "4GQeEya6ZTwvXre4Br6ZfDyfe2WQMkcDz2QbkJZazVqS"
+  },
+  "fixtures": [
+    {
+      "file": "simple-price__solana-bitcoin.json",
+      "request": "/simple/price?ids=solana,bitcoin&vs_currencies=usd&include_market_cap=true&include_24hr_vol=true&include_24hr_change=true&include_last_updated_at=true",
+      "status": 200,
+      "bytes_full_body": 315,
+      "bytes_fixture": 391,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=20",
+      "fetched_at": "2026-12-05T06:57:51.078Z",
+      "note": ""
+    },
+    {
+      "file": "simple-token-price__solana-skr-sol.json",
+      "request": "/simple/token_price/solana?contract_addresses=SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3,So11111111111111111111111111111111111111112&vs_currencies=usd&include_market_cap=true&include_24hr_vol=true&include_24hr_change=true&include_last_updated_at=true",
+      "status": 200,
+      "bytes_full_body": 392,
+      "bytes_fixture": 468,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=20",
+      "fetched_at": "2026-12-05T06:57:51.727Z",
+      "note": ""
+    },
+    {
+      "file": "onchain-simple-token-price__skr-sol.json",
+      "request": "/onchain/simple/networks/solana/token_price/SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3,So11111111111111111111111111111111111111112?include_market_cap=true&mcap_fdv_fallback=true&include_24hr_vol=true&include_24hr_price_change=true&include_total_reserve_in_usd=true",
+      "status": 200,
+      "bytes_full_body": 1043,
+      "bytes_fixture": 1250,
+      "upstream_cache_control": "max-age=0, private, must-revalidate",
+      "fetched_at": "2026-12-05T06:57:52.415Z",
+      "note": ""
+    },
+    {
+      "file": "search__skr.json",
+      "request": "/search?query=SKR",
+      "status": 200,
+      "bytes_full_body": 1881,
+      "bytes_fixture": 1318,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=600",
+      "fetched_at": "2026-12-05T06:57:53.108Z",
+      "note": ""
+    },
+    {
+      "file": "onchain-search-pools__skr-mint.json",
+      "request": "/onchain/search/pools?query=SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3&network=solana&include=base_token,quote_token,dex",
+      "status": 200,
+      "bytes_full_body": 34774,
+      "bytes_fixture": 6676,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=30",
+      "fetched_at": "2026-12-05T06:57:53.918Z",
+      "note": ""
+    },
+    {
+      "file": "onchain-token__skr-with-top-pools.json",
+      "request": "/onchain/networks/solana/tokens/SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3?include=top_pools&include_composition=true",
+      "status": 200,
+      "bytes_full_body": 6755,
+      "bytes_fixture": 10570,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=10",
+      "fetched_at": "2026-12-05T06:57:54.736Z",
+      "note": ""
+    },
+    {
+      "file": "onchain-token-info__skr.json",
+      "request": "/onchain/networks/solana/tokens/SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3/info",
+      "status": 200,
+      "bytes_full_body": 1949,
+      "bytes_fixture": 2402,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=60",
+      "fetched_at": "2026-12-05T06:57:55.528Z",
+      "note": ""
+    },
+    {
+      "file": "onchain-tokens-multi__skr-sol-bonk.json",
+      "request": "/onchain/networks/solana/tokens/multi/SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3,So11111111111111111111111111111111111111112,DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263?include=top_pools",
+      "status": 200,
+      "bytes_full_body": 7180,
+      "bytes_fixture": 11552,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=10",
+      "fetched_at": "2026-12-05T06:57:56.204Z",
+      "note": ""
+    },
+    {
+      "file": "onchain-token-info__tslax-tokenized-stock.json",
+      "request": "/onchain/networks/solana/tokens/XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB/info",
+      "status": 200,
+      "bytes_full_body": 2222,
+      "bytes_fixture": 2647,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=60",
+      "fetched_at": "2026-12-05T06:57:56.961Z",
+      "note": ""
+    },
+    {
+      "file": "onchain-token-info__bonk.json",
+      "request": "/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info",
+      "status": 200,
+      "bytes_full_body": 3904,
+      "bytes_fixture": 2505,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=60",
+      "fetched_at": "2026-12-05T06:57:58.184Z",
+      "note": ""
+    },
+    {
+      "file": "onchain-token-top-pools__skr.json",
+      "request": "/onchain/networks/solana/tokens/SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3/pools?include=base_token,quote_token,dex&sort=h24_volume_usd_liquidity_desc",
+      "status": 200,
+      "bytes_full_body": 35433,
+      "bytes_fixture": 9475,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=30",
+      "fetched_at": "2026-12-05T06:57:58.977Z",
+      "note": ""
+    },
+    {
+      "file": "onchain-pool__skr-top-pool.json",
+      "request": "/onchain/networks/solana/pools/VY1ZQXjqBwvuWgVfTfhqanJe96GGoQrX7xZZDrWPGiT?include=base_token,quote_token,dex&include_volume_breakdown=true&include_composition=true",
+      "status": 200,
+      "bytes_full_body": 3175,
+      "bytes_fixture": 4668,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=10",
+      "fetched_at": "2026-12-05T06:57:59.694Z",
+      "note": ""
+    },
+    {
+      "file": "onchain-pool-info__skr-top-pool.json",
+      "request": "/onchain/networks/solana/pools/VY1ZQXjqBwvuWgVfTfhqanJe96GGoQrX7xZZDrWPGiT/info",
+      "status": 200,
+      "bytes_full_body": 3898,
+      "bytes_fixture": 5188,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=60",
+      "fetched_at": "2026-12-05T06:58:00.463Z",
+      "note": ""
+    },
+    {
+      "file": "onchain-pools-multi__skr-top-pool.json",
+      "request": "/onchain/networks/solana/pools/multi/VY1ZQXjqBwvuWgVfTfhqanJe96GGoQrX7xZZDrWPGiT?include=base_token,quote_token,dex",
+      "status": 200,
+      "bytes_full_body": 2461,
+      "bytes_fixture": 3905,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=10",
+      "fetched_at": "2026-12-05T06:58:01.238Z",
+      "note": ""
+    },
+    {
+      "file": "onchain-pool-ohlcv__skr-hour-x24.json",
+      "request": "/onchain/networks/solana/pools/VY1ZQXjqBwvuWgVfTfhqanJe96GGoQrX7xZZDrWPGiT/ohlcv/hour?aggregate=1&limit=24&currency=usd",
+      "status": 200,
+      "bytes_full_body": 3135,
+      "bytes_fixture": 1722,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=10",
+      "fetched_at": "2026-12-05T06:58:01.958Z",
+      "note": ""
+    },
+    {
+      "file": "onchain-pool-trades__skr-top-pool.json",
+      "request": "/onchain/networks/solana/pools/VY1ZQXjqBwvuWgVfTfhqanJe96GGoQrX7xZZDrWPGiT/trades?trade_volume_in_usd_greater_than=0",
+      "status": 200,
+      "bytes_full_body": 276700,
+      "bytes_fixture": 6030,
+      "upstream_cache_control": "max-age=0, private, must-revalidate",
+      "fetched_at": "2026-12-05T06:58:03.285Z",
+      "note": ""
+    },
+    {
+      "file": "onchain-pool-trades__skr-top-pool-paged-7d.json",
+      "request": "/onchain/networks/solana/pools/VY1ZQXjqBwvuWgVfTfhqanJe96GGoQrX7xZZDrWPGiT/trades?trading_period=7d&per_page=20",
+      "status": 200,
+      "bytes_full_body": 19052,
+      "bytes_fixture": 6030,
+      "upstream_cache_control": "max-age=0, private, must-revalidate",
+      "fetched_at": "2026-12-05T06:58:04.104Z",
+      "note": "Analyst-only params: trading_period, cursor, per_page"
+    },
+    {
+      "file": "error__liquidity-events-unsupported-dex-400.json",
+      "request": "/onchain/networks/solana/pools/VY1ZQXjqBwvuWgVfTfhqanJe96GGoQrX7xZZDrWPGiT/liquidity_events?per_page=5",
+      "status": 400,
+      "bytes_full_body": 149,
+      "bytes_fixture": 176,
+      "upstream_cache_control": "no-cache",
+      "fetched_at": "2026-12-05T06:58:04.763Z",
+      "note": "Real error: liquidity events exist only for PumpSwap and Meteora DAMM v2 pools on Solana; the SKR/USDC Orca pool returns 400."
+    },
+    {
+      "file": "onchain-token-ohlcv__skr-minute-15m.json",
+      "request": "/onchain/networks/solana/tokens/SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3/ohlcv/minute?aggregate=15&limit=96&currency=usd",
+      "status": 200,
+      "bytes_full_body": 11419,
+      "bytes_fixture": 1717,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=10",
+      "fetched_at": "2026-12-05T06:58:05.637Z",
+      "note": ""
+    },
+    {
+      "file": "onchain-token-ohlcv__skr-hour-x48.json",
+      "request": "/onchain/networks/solana/tokens/SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3/ohlcv/hour?aggregate=1&limit=48&currency=usd",
+      "status": 200,
+      "bytes_full_body": 5881,
+      "bytes_fixture": 1723,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=10",
+      "fetched_at": "2026-12-05T06:58:06.417Z",
+      "note": "48 hourly candles (trimmed to 6 rows here); used by the verdict recipe sparkline"
+    },
+    {
+      "file": "onchain-token-ohlcv__skr-day-30.json",
+      "request": "/onchain/networks/solana/tokens/SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3/ohlcv/day?aggregate=1&limit=30&currency=usd",
+      "status": 200,
+      "bytes_full_body": 3821,
+      "bytes_fixture": 1714,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=10",
+      "fetched_at": "2026-12-05T06:58:07.144Z",
+      "note": ""
+    },
+    {
+      "file": "onchain-token-trades__skr.json",
+      "request": "/onchain/networks/solana/tokens/SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3/trades?per_page=20",
+      "status": 200,
+      "bytes_full_body": 20707,
+      "bytes_fixture": 6571,
+      "upstream_cache_control": "max-age=0, private, must-revalidate",
+      "fetched_at": "2026-12-05T06:58:07.996Z",
+      "note": ""
+    },
+    {
+      "file": "onchain-top-traders__skr.json",
+      "request": "/onchain/networks/solana/tokens/SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3/top_traders?traders=5&sort=realized_pnl_usd_desc&include_address_label=true",
+      "status": 200,
+      "bytes_full_body": 4018,
+      "bytes_fixture": 5115,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=60",
+      "fetched_at": "2026-12-05T06:58:10.258Z",
+      "note": ""
+    },
+    {
+      "file": "onchain-top-holders__skr.json",
+      "request": "/onchain/networks/solana/tokens/SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3/top_holders?holders=10&include_pnl_details=true",
+      "status": 200,
+      "bytes_full_body": 4454,
+      "bytes_fixture": 3292,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=60",
+      "fetched_at": "2026-12-05T06:58:11.079Z",
+      "note": ""
+    },
+    {
+      "file": "onchain-holders-chart__skr-30d.json",
+      "request": "/onchain/networks/solana/tokens/SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3/holders_chart?days=30",
+      "status": 200,
+      "bytes_full_body": 1099,
+      "bytes_fixture": 806,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=60",
+      "fetched_at": "2026-12-05T06:58:11.781Z",
+      "note": ""
+    },
+    {
+      "file": "onchain-new-pools__solana.json",
+      "request": "/onchain/networks/solana/new_pools?include=base_token,quote_token,dex",
+      "status": 200,
+      "bytes_full_body": 39191,
+      "bytes_fixture": 9591,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=30",
+      "fetched_at": "2026-12-05T06:58:12.667Z",
+      "note": ""
+    },
+    {
+      "file": "onchain-trending-pools__solana-1h.json",
+      "request": "/onchain/networks/solana/trending_pools?duration=1h&include=base_token,quote_token,dex",
+      "status": 200,
+      "bytes_full_body": 41300,
+      "bytes_fixture": 9924,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=30",
+      "fetched_at": "2026-12-05T06:58:13.594Z",
+      "note": ""
+    },
+    {
+      "file": "onchain-pool-liquidity-events__pumpswap-or-damm-v2-pool.json",
+      "request": "/onchain/networks/solana/pools/6QBZTrQjWFe5o57yVivdHbjizXoWRV4pw5nZ9iCSgBby/liquidity_events?per_page=5",
+      "status": 200,
+      "bytes_full_body": 4733,
+      "bytes_fixture": 3472,
+      "upstream_cache_control": "max-age=0, private, must-revalidate",
+      "fetched_at": "2026-12-05T06:58:14.769Z",
+      "note": "Liquidity events (add/remove) - Solana pools on PumpSwap or Meteora DAMM v2 only; history from May 2026."
+    },
+    {
+      "file": "onchain-megafilter__solana-screen.json",
+      "request": "/onchain/pools/megafilter?networks=solana&sort=h24_volume_usd_desc&reserve_in_usd_min=50000&h24_volume_usd_min=100000&pool_created_hour_max=720&top_10_holders_percentage_max=60&include=base_token,quote_token,dex",
+      "status": 200,
+      "bytes_full_body": 39034,
+      "bytes_fixture": 10023,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=30",
+      "fetched_at": "2026-12-05T06:58:15.672Z",
+      "note": "Screen: pools on Solana, TVL>=50k, 24h volume>=100k, younger than 30 days (720h), top-10 holders <=60%."
+    },
+    {
+      "file": "onchain-megafilter__solana-rwa-stock-quote.json",
+      "request": "/onchain/pools/megafilter?networks=solana&quote_token_preset=rwa_stock&sort=h24_volume_usd_desc&include=base_token,quote_token,dex",
+      "status": 200,
+      "bytes_full_body": 42277,
+      "bytes_fixture": 10139,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=30",
+      "fetched_at": "2026-12-05T06:58:16.829Z",
+      "note": "quote_token_preset=rwa_stock filters pools whose quote token is in the RWA stock group"
+    },
+    {
+      "file": "onchain-tokens-info-recently-updated__solana.json",
+      "request": "/onchain/tokens/info_recently_updated?network=solana&include=network",
+      "status": 200,
+      "bytes_full_body": 111790,
+      "bytes_fixture": 4323,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=30",
+      "fetched_at": "2026-12-05T06:58:17.816Z",
+      "note": ""
+    },
+    {
+      "file": "onchain-token-info__young-concentrated-token.json",
+      "request": "/onchain/networks/solana/tokens/5sMZS5hb99Z2k2dPQ2DgG3YdnxNytMwcfqz7YLhpgqsQ/info",
+      "status": 200,
+      "bytes_full_body": 1520,
+      "bytes_fixture": 1984,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=60",
+      "fetched_at": "2026-12-05T06:58:27.126Z",
+      "note": "A young Solana token picked via megafilter (top-10 holders >= 80%, pool younger than 72h) at fetch time - example of a high-risk profile."
+    },
+    {
+      "file": "onchain-token-top-pools__young-concentrated-token.json",
+      "request": "/onchain/networks/solana/tokens/5sMZS5hb99Z2k2dPQ2DgG3YdnxNytMwcfqz7YLhpgqsQ/pools?include=base_token,quote_token,dex",
+      "status": 200,
+      "bytes_full_body": 2196,
+      "bytes_fixture": 3620,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=30",
+      "fetched_at": "2026-12-05T06:58:27.856Z",
+      "note": ""
+    },
+    {
+      "file": "onchain-top-holders__young-concentrated-token.json",
+      "request": "/onchain/networks/solana/tokens/5sMZS5hb99Z2k2dPQ2DgG3YdnxNytMwcfqz7YLhpgqsQ/top_holders?holders=10",
+      "status": 200,
+      "bytes_full_body": 1600,
+      "bytes_fixture": 1388,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=60",
+      "fetched_at": "2026-12-05T06:58:28.550Z",
+      "note": ""
+    },
+    {
+      "file": "onchain-wallet-balances__solana.json",
+      "request": "/onchain/wallets/4GQeEya6ZTwvXre4Br6ZfDyfe2WQMkcDz2QbkJZazVqS/balances?networks=solana&per_page=10",
+      "status": 200,
+      "bytes_full_body": 4162,
+      "bytes_fixture": 3293,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=10",
+      "fetched_at": "2026-12-05T06:58:29.350Z",
+      "note": ""
+    },
+    {
+      "file": "onchain-wallet-balances__solana-native-only.json",
+      "request": "/onchain/wallets/4GQeEya6ZTwvXre4Br6ZfDyfe2WQMkcDz2QbkJZazVqS/balances?networks=solana&token_type=native",
+      "status": 200,
+      "bytes_full_body": 714,
+      "bytes_fixture": 1040,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=10",
+      "fetched_at": "2026-12-05T06:58:30.093Z",
+      "note": "Native SOL: token_type native, address 11111111111111111111111111111111."
+    },
+    {
+      "file": "onchain-wallet-pnl__solana.json",
+      "request": "/onchain/wallets/4GQeEya6ZTwvXre4Br6ZfDyfe2WQMkcDz2QbkJZazVqS/pnl?networks=solana&per_page=10",
+      "status": 200,
+      "bytes_full_body": 5785,
+      "bytes_fixture": 3490,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=60",
+      "fetched_at": "2026-12-05T06:58:31.225Z",
+      "note": ""
+    },
+    {
+      "file": "onchain-wallet-transfers__solana.json",
+      "request": "/onchain/networks/solana/wallets/4GQeEya6ZTwvXre4Br6ZfDyfe2WQMkcDz2QbkJZazVqS/transfers?per_page=5",
+      "status": 200,
+      "bytes_full_body": 3317,
+      "bytes_fixture": 2572,
+      "upstream_cache_control": "max-age=0, private, must-revalidate",
+      "fetched_at": "2026-12-05T06:58:32.637Z",
+      "note": ""
+    },
+    {
+      "file": "onchain-wallet-trades__solana.json",
+      "request": "/onchain/networks/solana/wallets/4GQeEya6ZTwvXre4Br6ZfDyfe2WQMkcDz2QbkJZazVqS/trades?per_page=5",
+      "status": 200,
+      "bytes_full_body": 5363,
+      "bytes_fixture": 4034,
+      "upstream_cache_control": "max-age=0, private, must-revalidate",
+      "fetched_at": "2026-12-05T06:58:33.369Z",
+      "note": ""
+    },
+    {
+      "file": "coins-contract__solana-skr.json",
+      "request": "/coins/solana/contract/SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3",
+      "status": 200,
+      "bytes_full_body": 53316,
+      "bytes_fixture": 9297,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=30",
+      "fetched_at": "2026-12-05T06:58:34.195Z",
+      "note": ""
+    },
+    {
+      "file": "coins-id__seeker.json",
+      "request": "/coins/seeker?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false&sparkline=false",
+      "status": 200,
+      "bytes_full_body": 28747,
+      "bytes_fixture": 8127,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=30",
+      "fetched_at": "2026-12-05T06:58:34.971Z",
+      "note": ""
+    },
+    {
+      "file": "coins-markets__seeker-sparkline.json",
+      "request": "/coins/markets?vs_currency=usd&ids=seeker&sparkline=true&price_change_percentage=1h,24h,7d",
+      "status": 200,
+      "bytes_full_body": 4481,
+      "bytes_fixture": 1371,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=30",
+      "fetched_at": "2026-12-05T06:58:35.742Z",
+      "note": ""
+    },
+    {
+      "file": "coins-market-chart__seeker-7d.json",
+      "request": "/coins/seeker/market_chart?vs_currency=usd&days=7",
+      "status": 200,
+      "bytes_full_body": 17882,
+      "bytes_fixture": 1136,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=30",
+      "fetched_at": "2026-12-05T06:58:36.431Z",
+      "note": ""
+    },
+    {
+      "file": "coins-ohlc__seeker-7d.json",
+      "request": "/coins/seeker/ohlc?vs_currency=usd&days=7",
+      "status": 200,
+      "bytes_full_body": 2503,
+      "bytes_fixture": 302,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=900",
+      "fetched_at": "2026-12-05T06:58:37.130Z",
+      "note": ""
+    },
+    {
+      "file": "coins-contract-market-chart__solana-skr-1d.json",
+      "request": "/coins/solana/contract/SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3/market_chart?vs_currency=usd&days=1",
+      "status": 200,
+      "bytes_full_body": 30566,
+      "bytes_fixture": 1132,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=30",
+      "fetched_at": "2026-12-05T06:58:37.928Z",
+      "note": ""
+    },
+    {
+      "file": "coins-categories-list__filtered-tokenized-rwa.json",
+      "request": "/coins/categories/list",
+      "status": 200,
+      "bytes_full_body": "n/a",
+      "bytes_fixture": 3644,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=300",
+      "fetched_at": "2026-12-05T06:58:38.640Z",
+      "note": "FILTERED by us to categories whose id/name match tokeniz|real world|rwa|stock|etf (full list is ~54 KB)"
+    },
+    {
+      "file": "rwas-list__stock.json",
+      "request": "/rwas/list?asset_type=stock",
+      "status": 200,
+      "bytes_full_body": 139677,
+      "bytes_fixture": 506,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=300",
+      "fetched_at": "2026-12-05T06:58:39.139Z",
+      "note": ""
+    },
+    {
+      "file": "rwas-markets__tsla.json",
+      "request": "/rwas/markets?symbols=tsla",
+      "status": 200,
+      "bytes_full_body": 538,
+      "bytes_fixture": 667,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=30",
+      "fetched_at": "2026-12-05T06:58:39.855Z",
+      "note": ""
+    },
+    {
+      "file": "rwas-id__tesla-with-tokens.json",
+      "request": "/rwas/tesla?tokens=true&tokenized_market_data=true",
+      "status": 200,
+      "bytes_full_body": 5712,
+      "bytes_fixture": 3431,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=30",
+      "fetched_at": "2026-12-05T06:58:40.614Z",
+      "note": ""
+    },
+    {
+      "file": "rwas-tickers__tesla.json",
+      "request": "/rwas/tesla/tickers?order=volume_desc",
+      "status": 200,
+      "bytes_full_body": 80041,
+      "bytes_fixture": 1162,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=60",
+      "fetched_at": "2026-12-05T06:58:41.429Z",
+      "note": ""
+    },
+    {
+      "file": "rwas-market-chart__tesla-7d.json",
+      "request": "/rwas/tesla/market_chart?days=7&interval=daily",
+      "status": 200,
+      "bytes_full_body": 905,
+      "bytes_fixture": 801,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=30",
+      "fetched_at": "2026-12-05T06:58:42.085Z",
+      "note": ""
+    },
+    {
+      "file": "rwas-issuers-list.json",
+      "request": "/rwas/issuers/list",
+      "status": 200,
+      "bytes_full_body": 1768,
+      "bytes_fixture": 374,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=300",
+      "fetched_at": "2026-12-05T06:58:42.728Z",
+      "note": ""
+    },
+    {
+      "file": "rwas-issuer__xstocks.json",
+      "request": "/rwas/issuers/xstocks-ecosystem",
+      "status": 200,
+      "bytes_full_body": 541490,
+      "bytes_fixture": 2643,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=60",
+      "fetched_at": "2026-12-05T06:58:43.627Z",
+      "note": ""
+    },
+    {
+      "file": "search-trending.json",
+      "request": "/search/trending",
+      "status": 200,
+      "bytes_full_body": 76531,
+      "bytes_fixture": 7582,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=600",
+      "fetched_at": "2026-12-05T06:58:44.396Z",
+      "note": ""
+    },
+    {
+      "file": "error__onchain-token-not-found-404.json",
+      "request": "/onchain/networks/solana/tokens/11111111111111111111111111111112/info",
+      "status": 404,
+      "bytes_full_body": 96,
+      "bytes_fixture": 123,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=60",
+      "fetched_at": "2026-12-05T06:58:45.064Z",
+      "note": "Example of an unknown token."
+    },
+    {
+      "file": "error__missing-param-422.json",
+      "request": "/simple/price?ids=solana",
+      "status": 422,
+      "bytes_full_body": 43,
+      "bytes_fixture": 49,
+      "upstream_cache_control": "no-cache",
+      "fetched_at": "2026-12-05T06:58:45.751Z",
+      "note": "Missing required vs_currencies param: HTTP 422 with a flat {\"error\": ...} body."
+    },
+    {
+      "file": "error__top-holders-over-limit-401.json",
+      "request": "/onchain/networks/solana/tokens/SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3/top_holders?holders=41",
+      "status": 401,
+      "bytes_full_body": 172,
+      "bytes_fixture": 199,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=60",
+      "fetched_at": "2026-12-05T06:58:46.422Z",
+      "note": "Over-limit parameter: HTTP 401 with the onchain {\"status\": ...} body, although the key is fine."
+    },
+    {
+      "file": "error__bad-network-404.json",
+      "request": "/onchain/networks/not-a-network/tokens/SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3/info",
+      "status": 404,
+      "bytes_full_body": 96,
+      "bytes_fixture": 123,
+      "upstream_cache_control": "max-age=30, public, must-revalidate, s-maxage=60",
+      "fetched_at": "2026-12-05T06:58:47.127Z",
+      "note": "Unknown network id. The proxy itself answers 404 not_found for any network other than solana."
+    }
+  ]
+}

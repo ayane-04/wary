@@ -1,0 +1,138 @@
+{
+  "data": [
+    {
+      "id": "solana_VY1ZQXjqBwvuWgVfTfhqanJe96GGoQrX7xZZDrWPGiT",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.0077276091536349036575848363810643040070678242",
+        "base_token_price_native_currency": "0.00013401645591182",
+        "quote_token_price_usd": "1.002397491978812087021623484330325335178849",
+        "quote_token_price_native_currency": "0.017382055548429",
+        "base_token_price_quote_token": "0.007710046464",
+        "quote_token_price_base_token": "129.7009044909",
+        "address": "VY1ZQXjqBwvuWgVfTfhqanJe96GGoQrX7xZZDrWPGiT",
+        "name": "SKR / USDC",
+        "pool_name": "SKR / USDC",
+        "pool_fee_percentage": null,
+        "pool_created_at": "2026-01-20T19:21:08Z",
+        "fdv_usd": "83239885.7496268",
+        "market_cap_usd": "57730299.4265132",
+        "price_change_percentage": {
+          "m5": "0.101",
+          "m15": "-0.026",
+          "m30": "-0.761",
+          "h1": "0.324",
+          "h6": "2.527",
+          "h24": "-11.936"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 27,
+            "buyers": 0,
+            "sellers": 12,
+            "unique_traders": 12
+          },
+          "m15": {
+            "buys": 5,
+            "sells": 31,
+            "buyers": 1,
+            "sellers": 13,
+            "unique_traders": 13
+          },
+          "m30": {
+            "buys": 6,
+            "sells": 79,
+            "buyers": 2,
+            "sellers": 21,
+            "unique_traders": 22
+          },
+          "h1": {
+            "buys": 27,
+            "sells": 89,
+            "buyers": 11,
+            "sellers": 29,
+            "unique_traders": 36
+          },
+          "h6": {
+            "buys": 310,
+            "sells": 459,
+            "buyers": 76,
+            "sellers": 97,
+            "unique_traders": 145
+          },
+          "h24": {
+            "buys": 1324,
+            "sells": 1820,
+            "buyers": 227,
+            "sellers": 267,
+            "unique_traders": 407
+          }
+        },
+        "volume_usd": {
+          "m5": "222.8361187996",
+          "m15": "418.3731709483",
+          "m30": "605.6035271384",
+          "h1": "1532.5968253387",
+          "h6": "20481.9988769724",
+          "h24": "100754.197807656"
+        },
+        "reserve_in_usd": "447871.657",
+        "locked_liquidity_percentage": "0.00461500873222419"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "orca",
+            "type": "dex"
+          }
+        }
+      }
+    }
+  ],
+  "included": [
+    {
+      "id": "solana_SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3",
+      "type": "token",
+      "attributes": {
+        "address": "SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3",
+        "name": "Seeker",
+        "symbol": "SKR",
+        "decimals": 6,
+        "image_url": "https://coin-images.coingecko.com/coins/images/70974/large/seeker-logo.jpg?1764922774",
+        "coingecko_coin_id": "seeker"
+      }
+    },
+    {
+      "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "type": "token",
+      "attributes": {
+        "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "name": "USD Coin",
+        "symbol": "USDC",
+        "decimals": 6,
+        "image_url": "https://coin-images.coingecko.com/coins/images/6319/large/USDC.png?1769615602",
+        "coingecko_coin_id": "usd-coin"
+      }
+    },
+    {
+      "id": "orca",
+      "type": "dex",
+      "attributes": {
+        "name": "Orca"
+      }
+    }
+  ]
+}

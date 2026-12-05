@@ -1,0 +1,4 @@
+COINGECKO_API_KEY=CG-your-key-here
+COINGECKO_PLAN=pro
+# any long random string, sent by the app as X-Longtail-App
+APP_CLIENT_IDS=replace-with-a-random-string

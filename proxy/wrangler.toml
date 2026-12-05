@@ -1,0 +1,29 @@
+name = "longtail-seeker-proxy"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+# Logs off: request URLs can contain wallet addresses.
+[observability]
+enabled = false
+
+[vars]
+COINGECKO_PLAN = "pro"
+ALLOWED_NETWORKS = "solana"
+RATE_LIMIT_PER_MINUTE = "300"
+# A cold wallet scan makes 90-140 upstream calls in under 20 s.
+CLIENT_UPSTREAM_PER_MINUTE = "200"
+CLIENT_UPSTREAM_PER_DAY = "5000"
+# The Analyst plan allows 500 calls a minute and 500,000 credits a month;
+# 18,000 a day cannot exhaust the month before the key expires on 31 Dec.
+UPSTREAM_MAX_PER_MINUTE = "400"
+UPSTREAM_MAX_PER_DAY = "18000"
+
+[[durable_objects.bindings]]
+name = "BUDGET"
+class_name = "Budget"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Budget"]

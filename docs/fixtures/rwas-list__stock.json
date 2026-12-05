@@ -1,0 +1,32 @@
+[
+  {
+    "id": "1-800-flowers-com",
+    "symbol": "flws",
+    "name": "1-800-Flowers.Com",
+    "asset_type": "stock"
+  },
+  {
+    "id": "3m",
+    "symbol": "mmm",
+    "name": "3M",
+    "asset_type": "stock"
+  },
+  {
+    "id": "aaon",
+    "symbol": "aaon",
+    "name": "AAON",
+    "asset_type": "stock"
+  },
+  {
+    "id": "abbott",
+    "symbol": "abt",
+    "name": "Abbott",
+    "asset_type": "stock"
+  },
+  {
+    "id": "abbvie",
+    "symbol": "abbv",
+    "name": "AbbVie",
+    "asset_type": "stock"
+  }
+]

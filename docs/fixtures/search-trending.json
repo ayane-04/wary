@@ -1,0 +1,194 @@
+{
+  "coins": [
+    {
+      "item": {
+        "id": "bitcoin",
+        "coin_id": 1,
+        "name": "Bitcoin",
+        "symbol": "BTC",
+        "market_cap_rank": 1,
+        "thumb": "https://coin-images.coingecko.com/coins/images/1/standard/bitcoin.png?1696501400",
+        "small": "https://coin-images.coingecko.com/coins/images/1/small/bitcoin.png?1696501400",
+        "large": "https://coin-images.coingecko.com/coins/images/1/large/bitcoin.png?1696501400",
+        "slug": "bitcoin",
+        "price_btc": 1.001574588733327,
+        "score": 0,
+        "data": {
+          "price": 44984.698514498625,
+          "price_btc": "1.001574588733327",
+          "price_change_percentage_24h": {
+            "aed": -12.614662808675131,
+            "ars": -12.4795563553192,
+            "aud": -12.555765357051227,
+            "bch": 4.08850473786973,
+            "bdt": -12.974055964778005,
+            "bhd": -12.966390837413966
+          },
+          "market_cap": "$904,766,182,072",
+          "market_cap_btc": "20144709.96525022",
+          "total_volume": "$106,190,175,667",
+          "total_volume_btc": "2364302.069422349",
+          "sparkline": "https://data.coingecko.com/coins/1/sparkline.svg",
+          "content": {
+            "title": "About Bitcoin (BTC)",
+            "description": "Bitcoin is the world's first decentralized cryptocurrency that enables peer-to-peer electronic cash transactions without intermediaries like banks or governments."
+          }
+        }
+      }
+    },
+    {
+      "item": {
+        "id": "algorand",
+        "coin_id": 4380,
+        "name": "Algorand",
+        "symbol": "ALGO",
+        "market_cap_rank": 64,
+        "thumb": "https://coin-images.coingecko.com/coins/images/4380/standard/download.png?1696504978",
+        "small": "https://coin-images.coingecko.com/coins/images/4380/small/download.png?1696504978",
+        "large": "https://coin-images.coingecko.com/coins/images/4380/large/download.png?1696504978",
+        "slug": "algorand",
+        "price_btc": 0.0000023531498073907498,
+        "score": 1,
+        "data": {
+          "price": 0.10585434923637672,
+          "price_btc": "0.000002353149807390749",
+          "price_change_percentage_24h": {
+            "aed": 5.552059483543682,
+            "ars": 5.715253502810458,
+            "aud": 5.623201250767439,
+            "bch": 25.72768380569284,
+            "bdt": 5.117951325239108,
+            "bhd": 5.127209972118352
+          },
+          "market_cap": "$961,810,785",
+          "market_cap_btc": "21381.15003248596",
+          "total_volume": "$251,215,178",
+          "total_volume_btc": "5584.550228259261",
+          "sparkline": "https://data.coingecko.com/coins/4380/sparkline.svg",
+          "content": {
+            "title": "About Algorand",
+            "description": "Algorand is a scalable, secure, and decentralized digital currency and smart contract platform. Its protocol uses a variation of Proof-of-Stake (PoS) called Pure PoS (PPoS) to secure the network and reach consensus on block production. Developers can build decentralized applications (dApps) using familiar programming languages, including Python, which Algorand supports natively. Its infrastructure enables various use cases, including payment systems, digital identity solutions, supply-chain trac...[truncated for fixture]"
+          }
+        }
+      }
+    }
+  ],
+  "rwas": [
+    {
+      "id": "gold",
+      "name": "Gold",
+      "symbol": "XAU",
+      "thumb": "https://coin-images.coingecko.com/rwas/images/1/standard/8d1b974a084d4810d68ef70dda47824c86458172.png?1779774272",
+      "market_cap_rank": 1,
+      "data": {
+        "benchmark_price": 3786.8746923164313,
+        "spot_price": 3752.581253872001,
+        "price_change_percentage_24h": 3.9
+      }
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "symbol": "ANT",
+      "thumb": "https://coin-images.coingecko.com/rwas/images/1899/standard/finnhub_logo20261120-3103-iy5uia.png?1795145352",
+      "market_cap_rank": 12,
+      "data": {
+        "benchmark_price": 125.0668,
+        "spot_price": 127.36555394322409,
+        "price_change_percentage_24h": 1.4
+      }
+    }
+  ],
+  "nfts": [
+    {
+      "id": "fidenza-by-tyler-hobbs",
+      "name": "Fidenza by Tyler Hobbs",
+      "symbol": "BLOCKS",
+      "thumb": "https://coin-images.coingecko.com/nft_contracts/images/3175/standard/fidenza-by-tyler-hobbs.png?1707289873",
+      "nft_contract_id": 3175,
+      "native_currency_symbol": "eth",
+      "floor_price_in_native_currency": 19.9,
+      "floor_price_24h_percentage_change": 19.80929822918437,
+      "data": {
+        "floor_price": "19.90 ETH",
+        "floor_price_in_usd_24h_percentage_change": "19.80929822918437",
+        "h24_volume": "15.00 ETH",
+        "h24_average_sale_price": "15.00 ETH",
+        "sparkline": "https://data.coingecko.com/nft/3175/sparkline.svg",
+        "content": null
+      }
+    },
+    {
+      "id": "ordinal-maxi-biz-omb",
+      "name": "Ordinal Maxi Biz (OMB)",
+      "symbol": "OMB",
+      "thumb": "https://coin-images.coingecko.com/nft_contracts/images/3256/standard/ordinal-maxi-biz-omb.jpg?1707289925",
+      "nft_contract_id": 3256,
+      "native_currency_symbol": "btc",
+      "floor_price_in_native_currency": 0.0175,
+      "floor_price_24h_percentage_change": 3.11180681057578,
+      "data": {
+        "floor_price": "0.018 BTC",
+        "floor_price_in_usd_24h_percentage_change": "3.11180681057578",
+        "h24_volume": "0.34 BTC",
+        "h24_average_sale_price": "0.11 BTC",
+        "sparkline": "https://data.coingecko.com/nft/3256/sparkline.svg",
+        "content": null
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": 10590,
+      "name": "Privacy Blockchain",
+      "top_3_coins_images": [
+        "https://assets.coingecko.com/coins/images/39445/small/salvium-logo.jpg?1722464279",
+        "https://assets.coingecko.com/coins/images/23903/small/qtc.png?1696523103"
+      ],
+      "market_cap_1h_change": 2.042164690558601,
+      "slug": "privacy-blockchain",
+      "coins_count": "41",
+      "data": {
+        "market_cap": 5502986827.429433,
+        "market_cap_btc": 122537.73517039946,
+        "total_volume": 574835211.0331967,
+        "total_volume_btc": 12800.024722899827,
+        "market_cap_change_percentage_24h": {
+          "aed": -5.221610116720971,
+          "afn": -3.7634840700152825,
+          "all": -5.449393408241826,
+          "amd": -5.616085456562141,
+          "ang": -5.221610116720974,
+          "aoa": -4.806370730594878
+        },
+        "sparkline": "https://data.coingecko.com/categories/10590/sparkline.svg"
+      }
+    },
+    {
+      "id": 344,
+      "name": "Stablecoin Issuer",
+      "top_3_coins_images": [
+        "https://assets.coingecko.com/coins/images/35863/small/hai-logo-200x200.png?1711190591",
+        "https://assets.coingecko.com/coins/images/16449/small/PRL.png?1746335634"
+      ],
+      "market_cap_1h_change": 1.6608567533883591,
+      "slug": "stablecoin-issuer",
+      "coins_count": "46",
+      "data": {
+        "market_cap": 4079030920.5011396,
+        "market_cap_btc": 90828.86092950832,
+        "total_volume": 975761900.3311653,
+        "total_volume_btc": 21726.85286913855,
+        "market_cap_change_percentage_24h": {
+          "aed": -12.05523964250778,
+          "afn": -10.702246139384632,
+          "all": -12.266599500075657,
+          "amd": -12.421272862443187,
+          "ang": -12.055239642507768,
+          "aoa": -11.66993948760091
+        },
+        "sparkline": "https://data.coingecko.com/categories/344/sparkline.svg"
+      }
+    }
+  ]
+}

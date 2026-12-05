@@ -1,0 +1,129 @@
+{
+  "data": [
+    {
+      "id": "solana_SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3",
+      "type": "token",
+      "attributes": {
+        "address": "SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3",
+        "name": "Seeker",
+        "symbol": "SKR",
+        "decimals": 6,
+        "image_url": "https://coin-images.coingecko.com/coins/images/70974/large/seeker-logo.jpg?1764922774",
+        "image": {
+          "thumb": "https://coin-images.coingecko.com/coins/images/70974/thumb/seeker-logo.jpg?1764922774",
+          "small": "https://coin-images.coingecko.com/coins/images/70974/small/seeker-logo.jpg?1764922774",
+          "large": "https://coin-images.coingecko.com/coins/images/70974/large/seeker-logo.jpg?1764922774"
+        },
+        "banner_image_url": "https://assets.geckoterminal.com/8us40oin3a0qctouoodc7ym4xdu9",
+        "coingecko_coin_id": "seeker",
+        "websites": [
+          "https://solanamobile.com",
+          "https://solanamobile.com/skr"
+        ],
+        "discord_url": "https://discord.gg/solanamobile",
+        "farcaster_url": null,
+        "zora_url": null,
+        "telegram_handle": null,
+        "twitter_handle": "solanamobile",
+        "description": "Seeker is building a decentralized mobile ecosystem designed to challenge entrenched mobile incumbents through its TEEPin network architecture and community governance. It aims to solve the pain points of centralized app store gatekeeping, lack of developer freedom, and restricted user access to crypto applications. The vision is to create a community-owned platform with decentralized governance, no gatekeepers, direct developer-user access, and TEEPin security architecture.",
+        "gt_score": 70.4935064935065,
+        "gt_score_details": {
+          "pool": 62.857,
+          "transaction": 64,
+          "creation": 100,
+          "info": 100,
+          "holders": 75
+        },
+        "gt_verified": true,
+        "categories": [],
+        "gt_category_ids": [],
+        "holders": {
+          "count": 46273,
+          "distribution_percentage": {
+            "top_10": "61.5092",
+            "11_20": "4.643",
+            "21_40": "9.286",
+            "rest": "24.5618"
+          },
+          "last_updated": "2026-12-05T06:56:02Z"
+        },
+        "mint_authority": "yes",
+        "freeze_authority": "no",
+        "is_honeypot": "unknown",
+        "is_nsfw": false,
+        "developer_address": "2MxP3zLy9PNegRAwSfG6WeErEiKoU8Ai8dLb6z3ECPrv",
+        "developer_holding_percentage": "0.0"
+      },
+      "relationships": {
+        "pool": {
+          "data": {
+            "id": "solana_VY1ZQXjqBwvuWgVfTfhqanJe96GGoQrX7xZZDrWPGiT",
+            "type": "pool"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "type": "token",
+      "attributes": {
+        "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "name": "USD Coin",
+        "symbol": "USDC",
+        "decimals": 6,
+        "image_url": "https://coin-images.coingecko.com/coins/images/6319/large/USDC.png?1769615602",
+        "image": {
+          "thumb": "https://coin-images.coingecko.com/coins/images/6319/thumb/USDC.png?1769615602",
+          "small": "https://coin-images.coingecko.com/coins/images/6319/small/USDC.png?1769615602",
+          "large": "https://coin-images.coingecko.com/coins/images/6319/large/USDC.png?1769615602"
+        },
+        "banner_image_url": null,
+        "coingecko_coin_id": "usd-coin",
+        "websites": [
+          "https://www.circle.com/en/usdc"
+        ],
+        "discord_url": "https://discord.com/invite/buildoncircle",
+        "farcaster_url": null,
+        "zora_url": null,
+        "telegram_handle": null,
+        "twitter_handle": null,
+        "description": "USDC is a fully collateralized US dollar stablecoin. USDC is the bridge between dollars and trading on cryptocurrency exchanges. The technology behind CENTRE makes it possible to exchange value between people, businesses and financial institutions just like email between mail services and texts between SMS providers. We believe by removing artificial economic borders, we can create a more inclusive global economy.",
+        "gt_score": 76.1038961038961,
+        "gt_score_details": {
+          "pool": 48.571,
+          "transaction": 100,
+          "creation": 100,
+          "info": 100,
+          "holders": 87.5
+        },
+        "gt_verified": true,
+        "categories": [],
+        "gt_category_ids": [],
+        "holders": {
+          "count": 9686133,
+          "distribution_percentage": {
+            "top_10": "37.8088",
+            "11_20": "5.285",
+            "21_40": "5.1534",
+            "rest": "51.7528"
+          },
+          "last_updated": "2026-12-05T06:46:07Z"
+        },
+        "mint_authority": "yes",
+        "freeze_authority": "yes",
+        "is_honeypot": "unknown",
+        "is_nsfw": false,
+        "developer_address": null,
+        "developer_holding_percentage": null
+      },
+      "relationships": {
+        "pool": {
+          "data": {
+            "id": "solana_VY1ZQXjqBwvuWgVfTfhqanJe96GGoQrX7xZZDrWPGiT",
+            "type": "pool"
+          }
+        }
+      }
+    }
+  ]
+}

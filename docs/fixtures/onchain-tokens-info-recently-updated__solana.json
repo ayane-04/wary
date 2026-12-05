@@ -1,0 +1,107 @@
+{
+  "data": [
+    {
+      "id": "solana_FFECWRPTKViNTePwc8Rvuz95ExrfZbptKXe9jXK3pump",
+      "type": "token",
+      "attributes": {
+        "address": "FFECWRPTKViNTePwc8Rvuz95ExrfZbptKXe9jXK3pump",
+        "name": "Quantum Claudia",
+        "symbol": "Qlaudia",
+        "decimals": 6,
+        "image_url": "https://assets.geckoterminal.com/y6am1wkwcqz6ihh6lj0n1w48weuv",
+        "coingecko_coin_id": null,
+        "websites": [
+          "https://qlaudia.lol"
+        ],
+        "discord_url": null,
+        "farcaster_url": null,
+        "zora_url": null,
+        "telegram_handle": null,
+        "twitter_handle": "QlaudiaSol",
+        "description": "Nobody knows which Claudia is real.\r\n\r\nQuantum Claudia is the girl with the orange streak, now running in every state at once: early and late, asleep and online, here and already gone. The moment you observe her, the wavefunction collapses, and somehow it always lands on the one holding $QLAUDIA.\r\n\r\nShe exists in every state until you observe her. Then she picks bullish.\r\n\r\nHold one. The other already knows.",
+        "gt_score": 46.75324675324675,
+        "metadata_updated_at": "2026-12-04T23:00:26Z"
+      },
+      "relationships": {
+        "network": {
+          "data": {
+            "id": "solana",
+            "type": "network"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_2dZn4npTgAexBYquT3UqQXGiBdZf4F9tDTw419jEoS6B",
+      "type": "token",
+      "attributes": {
+        "address": "2dZn4npTgAexBYquT3UqQXGiBdZf4F9tDTw419jEoS6B",
+        "name": "ZOO AI AGENCY",
+        "symbol": "ZOOAGENCY",
+        "decimals": 6,
+        "image_url": "https://assets.geckoterminal.com/x1lk3jl14pkzx4w2r6bralagzpd7",
+        "coingecko_coin_id": null,
+        "websites": [
+          "https://zooaiagency.com"
+        ],
+        "discord_url": null,
+        "farcaster_url": null,
+        "zora_url": null,
+        "telegram_handle": "zooaiagency_bot",
+        "twitter_handle": "ZOOClawAgency",
+        "description": "ZOOAI AGENCY is a Solana token-risk and launch-analytics service. It reads every new launch on pump.fun, PumpSwap, Raydium LaunchLab, Meteora and Raydium from the chain and checks who is behind it: the creator's past launches and how many were dumped, wallets that bought in the first seconds, launch bundles, funding wallets and shared launch tooling. Results are available as a web X-Ray, a live feed, a Telegram bot, a Chrome extension and a free public API used by trading agents.",
+        "gt_score": 53.246753246753244,
+        "metadata_updated_at": "2026-12-04T14:01:49Z"
+      },
+      "relationships": {
+        "network": {
+          "data": {
+            "id": "solana",
+            "type": "network"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_J52GVyKvp7gyDnuxeg5N1MQozzYTEGRA3UcfTWhkpump",
+      "type": "token",
+      "attributes": {
+        "address": "J52GVyKvp7gyDnuxeg5N1MQozzYTEGRA3UcfTWhkpump",
+        "name": "Grokia",
+        "symbol": "GROKIA",
+        "decimals": 6,
+        "image_url": "https://assets.geckoterminal.com/rolmp7ywypw351870geldyovav6l",
+        "coingecko_coin_id": null,
+        "websites": [
+          "https://solgrokia.fun"
+        ],
+        "discord_url": null,
+        "farcaster_url": null,
+        "zora_url": null,
+        "telegram_handle": "Grokiasol",
+        "twitter_handle": "1898206528571670593",
+        "description": "Grokia is a Solana-based memecoin built around an AI-generated female character named Grokia.\r\nThe project combines cryptocurrency culture, artificial intelligence, digital storytelling and community-driven creativity.\r\nGrokia is presented as an open character that the community can use in memes, images, videos and other creative content.\r\nIts website introduces five short AI-generated films featuring Grokia, each with a different theme and visual iden",
+        "gt_score": 51.688311688311686,
+        "metadata_updated_at": "2026-12-04T10:00:21Z"
+      },
+      "relationships": {
+        "network": {
+          "data": {
+            "id": "solana",
+            "type": "network"
+          }
+        }
+      }
+    }
+  ],
+  "included": [
+    {
+      "id": "solana",
+      "type": "network",
+      "attributes": {
+        "name": "Solana",
+        "coingecko_asset_platform_id": "solana"
+      }
+    }
+  ]
+}

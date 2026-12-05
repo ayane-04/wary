@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="scan"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_scan_short"
+        android:shortcutLongLabel="@string/shortcut_scan_long"
+        android:shortcutDisabledMessage="@string/shortcut_disabled">
+        <intent
+            android:action="app.wary.action.SCAN"
+            android:targetPackage="app.wary"
+            android:targetClass="app.wary.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="clipboard"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_clipboard_short"
+        android:shortcutLongLabel="@string/shortcut_clipboard_long"
+        android:shortcutDisabledMessage="@string/shortcut_disabled">
+        <intent
+            android:action="app.wary.action.CHECK_CLIPBOARD"
+            android:targetPackage="app.wary"
+            android:targetClass="app.wary.ui.quick.QuickCheckActivity" />
+    </shortcut>
+</shortcuts>

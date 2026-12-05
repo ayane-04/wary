@@ -1,0 +1,25 @@
+{
+  "name": "longtail-seeker-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker that forwards allow-listed requests to CoinGecko and adds the API key.",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "dev:lan": "wrangler dev --port 8787 --ip 0.0.0.0",
+    "predeploy": "node scripts/embed-icon.mjs --if-exists",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "smoke": "node scripts/smoke.mjs",
+    "embed-icon": "node scripts/embed-icon.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.10.3",
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.171.0"
+  }
+}

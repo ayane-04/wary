@@ -1,0 +1,42 @@
+{
+  "data": {
+    "id": "4606214b-088c-4ea5-869a-5dade894d47b",
+    "type": "token_holders_snapshot",
+    "attributes": {
+      "token_holders_list": [
+        [
+          "2026-11-05T00:00:00.000Z",
+          47531
+        ],
+        [
+          "2026-11-06T00:00:00.000Z",
+          47514
+        ],
+        [
+          "2026-11-07T00:00:00.000Z",
+          47474
+        ],
+        [
+          "2026-11-08T00:00:00.000Z",
+          47508
+        ],
+        [
+          "2026-11-14T00:00:00.000Z",
+          47341
+        ],
+        [
+          "2026-11-15T00:00:00.000Z",
+          47345
+        ]
+      ]
+    }
+  },
+  "meta": {
+    "token": {
+      "name": "Seeker",
+      "symbol": "SKR",
+      "coingecko_coin_id": "seeker",
+      "address": "SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3"
+    }
+  }
+}

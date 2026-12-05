@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Wary</string>
+    <string name="check_with_wary">Check with Wary</string>
+    <string name="quick_check_label">Wary quick check</string>
+    <string name="widget_description">Your watched tokens with verdicts and a one-tap check of copied tokens</string>
+    <string name="tile_label">Check copied token</string>
+    <string name="shortcut_scan_short">Scan QR</string>
+    <string name="shortcut_scan_long">Scan a token QR code</string>
+    <string name="shortcut_clipboard_short">Check copied</string>
+    <string name="shortcut_clipboard_long">Check the copied token</string>
+    <string name="shortcut_disabled">Unavailable</string>
+</resources>

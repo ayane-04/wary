@@ -1,0 +1,60 @@
+{
+  "id": "xstocks-ecosystem",
+  "name": "xStocks",
+  "market_cap": 1008974416.3462962,
+  "market_cap_change_24h": -45903143.43554759,
+  "volume_24h": 154990414.479303,
+  "image": {
+    "thumb": "https://coin-images.coingecko.com/categories/images/20712/thumb/xstock_400x400.jpg?1777808932",
+    "small": "https://coin-images.coingecko.com/categories/images/20712/small/xstock_400x400.jpg?1777808932",
+    "large": "https://coin-images.coingecko.com/categories/images/20712/large/xstock_400x400.jpg?1777808932"
+  },
+  "tokens": [
+    {
+      "id": "3m-xstock",
+      "symbol": "mmmx",
+      "name": "3M xStock",
+      "platforms": {
+        "arbitrum-one": "0x707c6bc22b6cf83b930b0a68c3bb20a94836de71",
+        "binance-smart-chain": "0x707c6bc22b6cf83b930b0a68c3bb20a94836de71",
+        "ethereum": "0x707c6bc22b6cf83b930b0a68c3bb20a94836de71",
+        "hyperevm": "0x707c6bc22b6cf83b930b0a68c3bb20a94836de71",
+        "ink": "0x707c6bc22b6cf83b930b0a68c3bb20a94836de71",
+        "optimistic-ethereum": "0x707c6bc22b6cf83b930b0a68c3bb20a94836de71",
+        "solana": "XsTEo8W2L8JprN57bmJgatDT84z57ReJYizr5f32BfP",
+        "the-open-network": "EQA_ha51UcfVdlF9iHcW1vK0f2oXMRoy0hviYBY2sYJa4kdB",
+        "x-layer": "0x707c6bc22b6cf83b930b0a68c3bb20a94836de71",
+        "mantle": "0x707c6bc22b6cf83b930b0a68c3bb20a94836de71"
+      }
+    },
+    {
+      "id": "3x-short-semiconductor-etf-xstock",
+      "symbol": "soxsx",
+      "name": "3x Short Semiconductor ETF xStock",
+      "platforms": {
+        "arbitrum-one": "0x0782a5fae365eba67a6f6b688e415211c618f8d4",
+        "binance-smart-chain": "0x0782a5fae365eba67a6f6b688e415211c618f8d4",
+        "ethereum": "0x0782a5fae365eba67a6f6b688e415211c618f8d4",
+        "hyperevm": "0x0782a5fae365eba67a6f6b688e415211c618f8d4",
+        "ink": "0x0782a5fae365eba67a6f6b688e415211c618f8d4",
+        "mantle": "0x0782a5fae365eba67a6f6b688e415211c618f8d4",
+        "optimistic-ethereum": "0x0782a5fae365eba67a6f6b688e415211c618f8d4",
+        "solana": "XsCucuUESBi3ZjRxmjwUzGYuf6ZrtZDUvK6XhRA4RR3",
+        "the-open-network": "EQBtK-4mVklU1q_aI8sPxa5t11O-293mrb8M1bhnnDrWxB6t",
+        "x-layer": "0x0782a5fae365eba67a6f6b688e415211c618f8d4"
+      }
+    },
+    {
+      "id": "abbott-xstock",
+      "symbol": "abtx",
+      "name": "Abbott xStock",
+      "platforms": {
+        "arbitrum-one": "0x89233399708c18ac6887f90a2b4cd8ba5fedd06e",
+        "binance-smart-chain": "0x89233399708c18ac6887f90a2b4cd8ba5fedd06e",
+        "ethereum": "0x89233399708c18ac6887f90a2b4cd8ba5fedd06e",
+        "solana": "XsHtf5RpxsQ7jeJ9ivNewouZKJHbPxhPoEy6yYvULr7"
+      }
+    }
+  ],
+  "updated_at": "2026-12-05T05:00:00Z"
+}

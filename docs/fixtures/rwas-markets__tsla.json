@@ -1,0 +1,21 @@
+[
+  {
+    "id": "tesla",
+    "symbol": "tsla",
+    "name": "Tesla",
+    "asset_type": "stock",
+    "image": "https://coin-images.coingecko.com/coins/images/55638/large/Ticker_TSLA__Company_Name_Tesla_Inc.__size_200x200_2x.png?1746863299",
+    "tokenized_market_data": {
+      "current_price": 408.7,
+      "market_cap": 125173647,
+      "total_volume": 33504638,
+      "high_24h": 422.19,
+      "low_24h": 404.27,
+      "price_change_24h": -4.704222386335857,
+      "price_change_percentage_24h": -1.13792,
+      "market_cap_change_24h": -1734261.137171328,
+      "market_cap_change_percentage_24h": -1.36655,
+      "last_updated": "2026-12-05T06:57:20Z"
+    }
+  }
+]

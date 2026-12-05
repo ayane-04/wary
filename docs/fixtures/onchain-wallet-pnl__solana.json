@@ -1,0 +1,90 @@
+{
+  "data": {
+    "id": "4GQeEya6ZTwvXre4Br6ZfDyfe2WQMkcDz2QbkJZazVqS",
+    "type": "wallet_pnl",
+    "attributes": {
+      "wallet_address": "4GQeEya6ZTwvXre4Br6ZfDyfe2WQMkcDz2QbkJZazVqS",
+      "total_realized_pnl_usd": "1294921050.5815704",
+      "total_unrealized_pnl_usd": "-264265287.17740098",
+      "total_tokens": 144,
+      "networks": [
+        {
+          "network": "solana",
+          "realized_pnl_usd": "1294921050.5815704",
+          "unrealized_pnl_usd": "-264265287.17740098",
+          "tokens": 144
+        }
+      ],
+      "token_stats": [
+        {
+          "network": "solana",
+          "address": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+          "name": "OFFICIAL TRUMP",
+          "symbol": "TRUMP",
+          "decimals": 6,
+          "realized_pnl_usd": "331744169.025330534",
+          "unrealized_pnl_usd": null,
+          "average_buy_price_usd": "22.083781671707519083133223515",
+          "average_sell_price_usd": "14.065397987339602475852159184",
+          "total_buy_count": 22291,
+          "total_sell_count": 50998,
+          "total_buy_token_amount": "2420807.352305",
+          "total_sell_token_amount": "27386693.957016",
+          "total_buy_usd": "53460581.037567966",
+          "total_sell_usd": "385204750.0628985"
+        },
+        {
+          "network": "solana",
+          "address": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+          "name": "Fartcoin",
+          "symbol": "Fartcoin",
+          "decimals": 6,
+          "realized_pnl_usd": "85874420.34630187",
+          "unrealized_pnl_usd": null,
+          "average_buy_price_usd": "0.821832359628439551832410705",
+          "average_sell_price_usd": "0.808532184549226393103190759",
+          "total_buy_count": 185138,
+          "total_sell_count": 268015,
+          "total_buy_token_amount": "265321618.97901398",
+          "total_sell_token_amount": "375896369.173859",
+          "total_buy_usd": "218049892.18596083",
+          "total_sell_usd": "303924312.5322627"
+        },
+        {
+          "network": "solana",
+          "address": "FUAfBo2jgks6gB4Z4LfZkqSZgzNucisEHqnNebaRxM1P",
+          "name": "Melania Meme",
+          "symbol": "MELANIA",
+          "decimals": 6,
+          "realized_pnl_usd": "61217638.193966163",
+          "unrealized_pnl_usd": null,
+          "average_buy_price_usd": "6.258426591987420077449804431",
+          "average_sell_price_usd": "0.515770970956910342957805071",
+          "total_buy_count": 3195,
+          "total_sell_count": 26929,
+          "total_buy_token_amount": "1730110.897039",
+          "total_sell_token_amount": "139684887.859075",
+          "total_buy_usd": "10827772.045116087",
+          "total_sell_usd": "72045410.23908225"
+        },
+        {
+          "network": "solana",
+          "address": "61V8vBaqAGMpgDQi4JcAwo1dmBGHsyhzodcPqnEVpump",
+          "name": "AI Rig Complex",
+          "symbol": "arc",
+          "decimals": 6,
+          "realized_pnl_usd": "59795405.30453967",
+          "unrealized_pnl_usd": null,
+          "average_buy_price_usd": "0.118393145421867171427568759",
+          "average_sell_price_usd": "0.141400928591445770961779220859610499795311748128299606",
+          "total_buy_count": 159049,
+          "total_sell_count": 213632,
+          "total_buy_token_amount": "948721465.5018649",
+          "total_sell_token_amount": "1217230505.125278",
+          "total_buy_usd": "112322118.43000923",
+          "total_sell_usd": "172117523.7345489"
+        }
+      ]
+    }
+  }
+}

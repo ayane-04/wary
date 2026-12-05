@@ -1,0 +1,158 @@
+[
+  {
+    "category_id": "xstocks-ecosystem",
+    "name": "BackedFi xStocks Ecosystem"
+  },
+  {
+    "category_id": "bstocks-ecosystem",
+    "name": "bStocks Ecosystem"
+  },
+  {
+    "category_id": "etf",
+    "name": "ETF"
+  },
+  {
+    "category_id": "four-meme-tokenized-stocks-4stock",
+    "name": "Four.Meme Tokenized Stocks (4Stock)"
+  },
+  {
+    "category_id": "ondo-tokenized-assets",
+    "name": "Ondo Tokenized Assets"
+  },
+  {
+    "category_id": "openstock-ecosystem",
+    "name": "OpenStock Ecosystem"
+  },
+  {
+    "category_id": "prestocks-ecosystem",
+    "name": "PreStocks Ecosystem"
+  },
+  {
+    "category_id": "real-world-assets-rwa",
+    "name": "Real World Assets (RWA)"
+  },
+  {
+    "category_id": "remora-markets-tokenized-rstocks",
+    "name": "Remora Markets Tokenized rStocks"
+  },
+  {
+    "category_id": "republic-tokenized-pre-ipo-assets",
+    "name": "Republic Tokenized Pre-IPO Assets"
+  },
+  {
+    "category_id": "robinhood-chain-stocks-ecosystem",
+    "name": "Robinhood Chain Stocks Ecosystem"
+  },
+  {
+    "category_id": "rootstock-ecosystem",
+    "name": "Rootstock Ecosystem"
+  },
+  {
+    "category_id": "rwafi",
+    "name": "RWAfi"
+  },
+  {
+    "category_id": "rwa-protocol",
+    "name": "RWA Protocol"
+  },
+  {
+    "category_id": "stock-market-themed",
+    "name": "Stock market-themed"
+  },
+  {
+    "category_id": "tessera-tokenized-pre-ipo-assets",
+    "name": "Tessera Tokenized Pre-IPO Assets"
+  },
+  {
+    "category_id": "tokenized-products",
+    "name": "Tokenized Assets"
+  },
+  {
+    "category_id": "tokenized-bank-deposit",
+    "name": "Tokenized Bank Deposit"
+  },
+  {
+    "category_id": "tokenized-btc",
+    "name": "Tokenized BTC"
+  },
+  {
+    "category_id": "tokenized-closed-end-funds-cefs",
+    "name": "Tokenized Closed-End Funds (CEFs)"
+  },
+  {
+    "category_id": "tokenized-commodities",
+    "name": "Tokenized Commodities"
+  },
+  {
+    "category_id": "tokenized-commodity-exchange-traded-products-etps",
+    "name": "Tokenized Commodity Exchange-Traded Products (ETPs)"
+  },
+  {
+    "category_id": "tokenized-credit",
+    "name": "Tokenized Credit"
+  },
+  {
+    "category_id": "tokenized-exchange-traded-funds-etfs",
+    "name": "Tokenized Exchange-Traded Funds (ETFs)"
+  },
+  {
+    "category_id": "tokenized-exchange-traded-product-etps",
+    "name": "Tokenized Exchange-Traded Product (ETPs)"
+  },
+  {
+    "category_id": "tokenized-gold",
+    "name": "Tokenized Gold"
+  },
+  {
+    "category_id": "tokenized-money-market-fund-mmfs",
+    "name": "Tokenized Money Market Fund (MMFs)"
+  },
+  {
+    "category_id": "tokenized-non-us-government-securities",
+    "name": "Tokenized Non-US Government Securities"
+  },
+  {
+    "category_id": "tokenized-pre-ipo-stocks",
+    "name": "Tokenized Pre-IPO Stocks"
+  },
+  {
+    "category_id": "tokenized-private-credit",
+    "name": "Tokenized Private Credit"
+  },
+  {
+    "category_id": "real-estate",
+    "name": "Tokenized Real Estate"
+  },
+  {
+    "category_id": "tokenized-silver",
+    "name": "Tokenized Silver"
+  },
+  {
+    "category_id": "tokenized-stock",
+    "name": "Tokenized Stocks"
+  },
+  {
+    "category_id": "tokenized-treasuries",
+    "name": "Tokenized Treasuries"
+  },
+  {
+    "category_id": "tokenized-t-bills",
+    "name": "Tokenized Treasury Bills (T-Bills)"
+  },
+  {
+    "category_id": "tokenized-uranium",
+    "name": "Tokenized Uranium"
+  },
+  {
+    "category_id": "trading-card-rwa-platform",
+    "name": "Trading Card RWA Platform"
+  },
+  {
+    "category_id": "yield-tokenization-product",
+    "name": "Yield Tokenization Product"
+  },
+  {
+    "category_id": "yield-tokenization",
+    "name": "Yield Tokenization Protocol"
+  }
+]

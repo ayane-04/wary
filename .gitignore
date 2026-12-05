@@ -1,0 +1,41 @@
+# Android / Gradle (from the kotlin-compose-minimal template)
+*.iml
+*.jks
+*.keystore
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+.kotlin/
+
+# Secrets: never commit keys, passwords or local env files
+.env
+.env.*
+!.env.example
+.dev.vars
+*.dev.vars
+**/PASSWORD*.txt
+signing.properties
+
+# Release artifacts are published on GitHub Releases, not committed
+/dist/
+
+# Node / Cloudflare Workers (proxy/)
+node_modules/
+.wrangler/
+
+# Scratch material
+/docs/_scratch/
+
+# internal research notes (kept local)
+docs/notes/

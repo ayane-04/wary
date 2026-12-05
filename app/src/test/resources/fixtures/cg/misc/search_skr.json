@@ -1,0 +1,43 @@
+{
+  "coins": [
+    {
+      "id": "seeker",
+      "name": "Seeker",
+      "api_symbol": "seeker",
+      "symbol": "SKR",
+      "market_cap_rank": 330,
+      "thumb": "https://coin-images.coingecko.com/coins/images/70974/thumb/seeker-logo.jpg",
+      "large": "https://coin-images.coingecko.com/coins/images/70974/large/seeker-logo.jpg"
+    },
+    {
+      "id": "iskra-token",
+      "name": "ISKRA Token",
+      "api_symbol": "iskra-token",
+      "symbol": "ISK",
+      "market_cap_rank": 4864,
+      "thumb": "https://coin-images.coingecko.com/coins/images/27428/thumb/ISKRA_logo.png",
+      "large": "https://coin-images.coingecko.com/coins/images/27428/large/ISKRA_logo.png"
+    },
+    {
+      "id": "sekuritance",
+      "name": "Sekuritance",
+      "api_symbol": "sekuritance",
+      "symbol": "SKRT",
+      "market_cap_rank": 6253,
+      "thumb": "https://coin-images.coingecko.com/coins/images/15495/thumb/skrt.png",
+      "large": "https://coin-images.coingecko.com/coins/images/15495/large/skrt.png"
+    }
+  ],
+  "rwas": [],
+  "exchanges": [],
+  "icos": [],
+  "categories": [],
+  "nfts": [
+    {
+      "id": "no-disk-required",
+      "name": "No Disk Required",
+      "symbol": "NODISKREQUIRED",
+      "thumb": "https://coin-images.coingecko.com/nft_contracts/images/4636/thumb/no-disk-required.png"
+    }
+  ]
+}

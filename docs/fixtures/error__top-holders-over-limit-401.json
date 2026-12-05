@@ -1,0 +1,7 @@
+{
+  "status": {
+    "timestamp": "2026-12-05T06:58:46.748+00:00",
+    "error_code": 401,
+    "error_message": "Your request exceeds the allowed max number for holders for Solana network (40)."
+  }
+}

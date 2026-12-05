@@ -1,0 +1,96 @@
+{
+  "data": {
+    "id": "4GQeEya6ZTwvXre4Br6ZfDyfe2WQMkcDz2QbkJZazVqS",
+    "type": "wallet_balance",
+    "attributes": {
+      "wallet_address": "4GQeEya6ZTwvXre4Br6ZfDyfe2WQMkcDz2QbkJZazVqS",
+      "total_value_usd": "3553132.24069236",
+      "total_holdings": 987,
+      "networks": [
+        {
+          "network": "solana",
+          "value_usd": "3553132.24069236",
+          "holdings": 987,
+          "last_updated_at": "2026-12-05T06:58:23Z"
+        }
+      ],
+      "balances": [
+        {
+          "network": "solana",
+          "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "token_type": "spl",
+          "name": "USD Coin",
+          "symbol": "USDC",
+          "decimals": 6,
+          "coingecko_coin_id": "usd-coin",
+          "balance_raw": "940089779430",
+          "balance": "940089.77943",
+          "price_usd": "0.9982632947",
+          "value_usd": "938457.120527588",
+          "h24_price_change_percentage": "-0.385299508093127",
+          "total_reserve_in_usd": "292122900.0"
+        },
+        {
+          "network": "solana",
+          "address": "So11111111111111111111111111111111111111112",
+          "token_type": "spl",
+          "name": "Wrapped SOL",
+          "symbol": "SOL",
+          "decimals": 9,
+          "coingecko_coin_id": "wrapped-solana",
+          "balance_raw": "4449299176888",
+          "balance": "4449.299176888",
+          "price_usd": "55.337730583",
+          "value_usd": "246214.119133792",
+          "h24_price_change_percentage": "-17.7452676981305",
+          "total_reserve_in_usd": "16041083000.0"
+        },
+        {
+          "network": "solana",
+          "address": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+          "token_type": "spl",
+          "name": "USELESS COIN",
+          "symbol": "USELESS",
+          "decimals": 6,
+          "coingecko_coin_id": "useless-3",
+          "balance_raw": "2561537186683",
+          "balance": "2561537.186683",
+          "price_usd": "0.07259991658",
+          "value_usd": "185967.386069754",
+          "h24_price_change_percentage": "-10.2627634896479",
+          "total_reserve_in_usd": "1893986.9"
+        },
+        {
+          "network": "solana",
+          "address": "XsgSaSvNSqLTtFuyWPBhK9196Xb9Bbdyjj4fH3cPJGo",
+          "token_type": "spl",
+          "name": "Broadcom xStock",
+          "symbol": "AVGOx",
+          "decimals": 8,
+          "coingecko_coin_id": "broadcom-xstock",
+          "balance_raw": "57692458799",
+          "balance": "576.92458799",
+          "price_usd": "317.3905083337",
+          "value_usd": "183110.388252357",
+          "h24_price_change_percentage": "-4.32396870149078",
+          "total_reserve_in_usd": "269230.84"
+        },
+        {
+          "network": "solana",
+          "address": "61V8vBaqAGMpgDQi4JcAwo1dmBGHsyhzodcPqnEVpump",
+          "token_type": "spl",
+          "name": "AI Rig Complex",
+          "symbol": "arc",
+          "decimals": 6,
+          "coingecko_coin_id": "ai-rig-complex",
+          "balance_raw": "6336255716935",
+          "balance": "6336255.716935",
+          "price_usd": "0.02459446031",
+          "value_usd": "155836.789744168",
+          "h24_price_change_percentage": "1.2370836226",
+          "total_reserve_in_usd": "1567755.4"
+        }
+      ]
+    }
+  }
+}
