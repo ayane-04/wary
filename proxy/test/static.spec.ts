@@ -1,6 +1,7 @@
 import { createExecutionContext, waitOnExecutionContext } from 'cloudflare:test';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import worker, { __setIconForTests } from '../src/index';
+import { CONTACT_EMAIL, LEGAL_UPDATED } from '../src/legal';
 import { ASSET_LINKS_BODY } from '../src/static';
 import { TEST_KEY, call, makeEnv, mockUpstream, resetAll } from './helpers';
 
@@ -108,11 +109,152 @@ describe('GET /icon.png (app icon shown by wallets)', () => {
   });
 });
 
+describe.each([
+  { path: '/privacy', title: 'Privacy policy', other: '/terms' },
+  { path: '/terms', title: 'Terms of use', other: '/privacy' },
+])('GET $path (page linked from the app and the store listing)', ({ path, title, other }) => {
+  it('serves an HTML page with no header or config needed', async () => {
+    const { calls } = mockUpstream();
+    const res = await anonymous(path);
+    expect(res.status).toBe(200);
+    expect(res.headers.get('content-type')).toBe('text/html; charset=utf-8');
+    const html = await res.text();
+    expect(html.startsWith('<!doctype html>')).toBe(true);
+    expect(html).toContain('<html lang="en">');
+    expect(html).toContain('<meta name="viewport"');
+    expect(html).toContain(`<title>${title} - Wary</title>`);
+    expect(html).toContain(`<h1>${title}</h1>`);
+    expect(html).toContain(`Last updated: ${LEGAL_UPDATED}`);
+    expect(html).toContain(`href="mailto:${CONTACT_EMAIL}"`);
+    expect(html).toContain(`href="${other}"`);
+    expect(calls).toHaveLength(0);
+  });
+
+  it('is cacheable for minutes, not served with CORS headers or cookies', async () => {
+    const res = await anonymous(path);
+    expect(res.headers.get('cache-control')).toBe('public, max-age=300');
+    expect(res.headers.get('access-control-allow-origin')).toBeNull();
+    expect(res.headers.get('set-cookie')).toBeNull();
+  });
+
+  it('sends headers that keep the page inert: nosniff, no referrer, a CSP that allows no script', async () => {
+    const res = await anonymous(path);
+    expect(res.headers.get('x-content-type-options')).toBe('nosniff');
+    expect(res.headers.get('referrer-policy')).toBe('no-referrer');
+    const csp = res.headers.get('content-security-policy') ?? '';
+    expect(csp).toContain("default-src 'none'");
+    expect(csp).toContain("frame-ancestors 'none'");
+    expect(csp).not.toMatch(/script-src|unsafe-eval/);
+  });
+
+  it('contains no script, no remote resources and only https links to other sites', async () => {
+    const html = await (await anonymous(path)).text();
+    expect(html).not.toMatch(/<script|<iframe|<form|javascript:|onerror=|onclick=/i);
+    expect(html).not.toMatch(/(?:src|srcset)="(?!\/icon\.png")/);
+    const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]!);
+    expect(hrefs.length).toBeGreaterThan(1);
+    for (const href of hrefs) {
+      expect(href.startsWith('/') || href.startsWith('mailto:') || href.startsWith('https://'), href).toBe(true);
+    }
+  });
+
+  it('answers HEAD with the same headers and no body, so link checkers can verify it', async () => {
+    const get = await anonymous(path);
+    const head = await anonymous(path, 'HEAD');
+    expect(head.status).toBe(200);
+    expect(head.headers.get('content-type')).toBe(get.headers.get('content-type'));
+    expect(head.headers.get('content-security-policy')).toBe(get.headers.get('content-security-policy'));
+    expect(await head.text()).toBe('');
+  });
+
+  it('rejects other methods with 405 and Allow: GET, HEAD', async () => {
+    for (const method of ['POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS']) {
+      const res = await anonymous(path, method);
+      expect(res.status, method).toBe(405);
+      expect(res.headers.get('allow'), method).toBe('GET, HEAD');
+    }
+  });
+
+  it('ignores a query string and answers only the exact path, with no redirect', async () => {
+    expect((await anonymous(`${path}?utm_source=store`)).status).toBe(200);
+    for (const p of [`${path}/`, `${path}.html`, path.toUpperCase(), `${path}/x`, `/x${path}`]) {
+      expect((await anonymous(p)).status, p).toBe(404);
+    }
+    const res = await anonymous(path);
+    expect(res.redirected).toBe(false);
+    expect(res.headers.get('location')).toBeNull();
+  });
+
+  it('never contains the CoinGecko key', async () => {
+    const res = await call(path, { env: makeEnv() });
+    expect(res.status).toBe(200);
+    expect(await res.text()).not.toContain(TEST_KEY);
+  });
+});
+
+describe('privacy policy content', () => {
+  it('names every service that receives data and the data it receives', async () => {
+    const html = await (await anonymous('/privacy')).text();
+    for (const word of [
+      'Cloudflare',
+      'CoinGecko',
+      'GeckoTerminal',
+      'api.mainnet-beta.solana.com',
+      'solana.api.pocket.network',
+      'Jupiter',
+      'api.jup.ag',
+      'Google ML Kit',
+      'Durable Object',
+      'point-in-time recovery',
+      "does not turn off Android's backup",
+      'IP address',
+      'wallet',
+      'clipboard',
+    ]) {
+      expect(html, word).toContain(word);
+    }
+  });
+
+  it('states that the proxy writes no request logs and that Wary has no accounts or ads', async () => {
+    const html = await (await anonymous('/privacy')).text();
+    expect(html).toContain('writes no request logs');
+    expect(html).toContain('no accounts, no ads');
+    expect(html).toContain('never sees your private keys');
+  });
+
+  it('links to the privacy policy of each service', async () => {
+    const html = await (await anonymous('/privacy')).text();
+    for (const host of ['www.coingecko.com', 'developers.jup.ag', 'pocket.network', 'www.cloudflare.com', 'developers.google.com']) {
+      expect(html, host).toContain(`href="https://${host}/`);
+    }
+  });
+});
+
+describe('terms of use content', () => {
+  it('says the app gives no financial advice, swaps are final, and Wary takes no fee', async () => {
+    const html = await (await anonymous('/terms')).text();
+    expect(html).toContain('not financial, investment, tax or legal advice');
+    expect(html).toContain('cannot be undone');
+    expect(html).toContain('Wary adds no fee of its own');
+    expect(html).toContain('not affiliated with, sponsored or endorsed by CoinGecko');
+  });
+});
+
 describe('static routes do not weaken the proxy', () => {
   it('/cg still requires the app header and the allowlist', async () => {
     mockUpstream();
     expect((await call('/cg/simple/price?ids=solana&vs_currencies=usd', { app: false })).status).toBe(403);
     expect((await call('/cg/.well-known/assetlinks.json')).status).toBe(404);
     expect((await call('/cg/icon.png')).status).toBe(404);
+    expect((await call('/cg/privacy')).status).toBe(404);
+    expect((await call('/cg/terms')).status).toBe(404);
+  });
+
+  it('HEAD is still refused everywhere except the two pages', async () => {
+    for (const p of ['/health', '/.well-known/assetlinks.json', '/icon.png', '/cg/ping']) {
+      const res = await anonymous(p, 'HEAD');
+      expect(res.status, p).toBe(405);
+      expect(res.headers.get('allow'), p).toBe('GET');
+    }
   });
 });

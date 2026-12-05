@@ -7,6 +7,7 @@ GET /cg/{coingecko-path}?{query}   CoinGecko's response, same status and body
 GET /health                        {"ok":true}
 GET /.well-known/assetlinks.json   Digital Asset Links, so wallets can verify the app over Mobile Wallet Adapter
 GET /icon.png                      the app icon wallets show
+GET /privacy, GET /terms           privacy policy and terms of use as HTML (HEAD works too), linked from the app and the store listing
 ```
 
 A `/cg` path is the CoinGecko path after `/api/v3`, for example `/cg/onchain/networks/solana/tokens/<mint>/info`, and the request must carry an `X-Longtail-App` header with the app id.
@@ -30,4 +31,4 @@ npx wrangler secret put COINGECKO_API_KEY
 npm run smoke -- https://<your-worker>.workers.dev
 ```
 
-`COINGECKO_PLAN` in `wrangler.toml` is `pro` for any paid key; use `demo` for a free Demo key. `assetlinks.json` names the app package and release certificate in `src/static.ts`. `/icon.png` serves `docs/brand/icon-512.png`, embedded into the Worker by `npm run deploy`; run it again after changing the file.
+`COINGECKO_PLAN` in `wrangler.toml` is `pro` for any paid key; use `demo` for a free Demo key. `assetlinks.json` names the app package and release certificate in `src/static.ts`. `/icon.png` serves `docs/brand/icon-512.png`, embedded into the Worker by `npm run deploy`; run it again after changing the file. The text of `/privacy` and `/terms` and the contact address are in `src/legal.ts`; deploy again after editing them.

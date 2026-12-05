@@ -4,7 +4,7 @@ import { MemoryLimiter, clientKey } from './ratelimit';
 import { errorResponse, jsonResponse, safeEqual } from './respond';
 import { NOT_FOUND_TTL_SECONDS, matchRoute, parseCgPath, type RouteDef } from './routes';
 import { encodePath, encodeQuery, sanitizeQuery } from './sanitize';
-import { staticResponse } from './static';
+import { isPagePath, staticResponse } from './static';
 import { callUpstream, type UpstreamFailure, type UpstreamResult } from './upstream';
 import type { BudgetResult } from './budget';
 import type { Env } from './types';
@@ -169,11 +169,14 @@ function entryFor(result: UpstreamResult, route: RouteDef, now: number): CacheEn
 }
 
 async function handle(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-  if (request.method !== 'GET') {
-    return errorResponse(405, 'method_not_allowed', 'Only GET is supported.', { allow: 'GET' });
-  }
-
   const url = new URL(request.url);
+
+  if (request.method === 'HEAD' && isPagePath(url.pathname)) return staticResponse(url.pathname, 'HEAD')!;
+
+  if (request.method !== 'GET') {
+    const allow = isPagePath(url.pathname) ? 'GET, HEAD' : 'GET';
+    return errorResponse(405, 'method_not_allowed', `Only ${allow} is supported.`, { allow });
+  }
 
   if (url.pathname === '/health') return jsonResponse(200, { ok: true });
 
