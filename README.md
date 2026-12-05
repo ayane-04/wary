@@ -71,6 +71,9 @@ sees the key.
   so wallets can verify the app.
 - **Seeker Genesis Token and SKR**: the wallet scan recognises SGT mints and shows a badge, and SKR holdings
   link to staking.
+- **dApp Store**: the release APK is signed with a release key and includes `arm64-v8a`. The 512 px icon and
+  1200 x 600 banner are in `docs/brand/`, and the proxy serves the terms of use and privacy policy at `/terms`
+  and `/privacy`, which Settings links to.
 - The project started from `npx solana-mobile create` with the `kotlin-compose-minimal` template.
 
 ## Limitations
