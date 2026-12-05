@@ -48,6 +48,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.wary.AppContainer
 import app.wary.BuildConfig
 import app.wary.R
 import app.wary.container
@@ -170,7 +171,16 @@ fun SettingsScreen(navigator: Navigator) {
             item {
                 SectionCard(title = "Legal") {
                     Column(Modifier.padding(horizontal = 8.dp)) {
-                        TextButton(onClick = navigator::legal) { Text("Privacy policy and terms of use") }
+                        Row {
+                            TextButton(onClick = { openUrl(context, legalUrl(c, "privacy")) }) {
+                                Text("Privacy policy")
+                                Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null, modifier = Modifier.padding(start = 4.dp))
+                            }
+                            TextButton(onClick = { openUrl(context, legalUrl(c, "terms")) }) {
+                                Text("Terms of use")
+                                Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null, modifier = Modifier.padding(start = 4.dp))
+                            }
+                        }
                         Text(
                             "Wary ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
                             style = MaterialTheme.typography.bodySmall,
@@ -222,27 +232,5 @@ private fun requestTile(context: Context) {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun LegalScreen(navigator: Navigator) {
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Privacy & terms") },
-                navigationIcon = { IconButton(onClick = { navigator.back() }) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back") } },
-            )
-        },
-    ) { padding ->
-        LazyColumn(
-            Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = padding.calculateTopPadding(), bottom = 32.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            item { Text("Privacy policy", style = MaterialTheme.typography.titleLarge) }
-            item { Text(LegalText.PRIVACY, style = MaterialTheme.typography.bodyMedium) }
-            item { HorizontalDivider(Modifier.padding(vertical = 8.dp)) }
-            item { Text("Terms of use", style = MaterialTheme.typography.titleLarge) }
-            item { Text(LegalText.TERMS, style = MaterialTheme.typography.bodyMedium) }
-        }
-    }
-}
+private fun legalUrl(container: AppContainer, page: String): String =
+    "${container.proxyBase().trim().trimEnd('/')}/$page"

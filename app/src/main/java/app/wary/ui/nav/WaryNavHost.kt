@@ -30,7 +30,6 @@ import app.wary.DeepLink
 import app.wary.ui.home.HomeScreen
 import app.wary.ui.report.ReportScreen
 import app.wary.ui.scan.ScanScreen
-import app.wary.ui.settings.LegalScreen
 import app.wary.ui.settings.SettingsScreen
 import app.wary.ui.wallet.WalletScreen
 import app.wary.ui.wallet.WalletViewScreen
@@ -51,7 +50,6 @@ class Navigator(private val nav: NavHostController) {
     fun wallet(address: String) = nav.navigate(WalletViewRoute(address)) { launchSingleTop = true }
     fun scan() = nav.navigate(ScanRoute) { launchSingleTop = true }
     fun settings() = nav.navigate(SettingsRoute) { launchSingleTop = true }
-    fun legal() = nav.navigate(LegalRoute) { launchSingleTop = true }
     fun tab(route: Any) = nav.navigate(route) {
         popUpTo(nav.graph.findStartDestination().id) { saveState = true }
         launchSingleTop = true
@@ -118,7 +116,6 @@ fun WaryNavHost(pendingLink: DeepLink?, onLinkConsumed: () -> Unit) {
             composable<WalletViewRoute> { entry -> WalletViewScreen(entry.toRoute<WalletViewRoute>().address, navigator) }
             composable<ScanRoute> { ScanScreen(navigator) }
             composable<SettingsRoute> { SettingsScreen(navigator) }
-            composable<LegalRoute> { LegalScreen(navigator) }
         }
     }
 }

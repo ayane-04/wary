@@ -23,5 +23,3 @@ data class ReportRoute(val mint: String, val swap: String? = null)
 @Serializable
 data class WalletViewRoute(val address: String)
 
-@Serializable
-object LegalRoute
