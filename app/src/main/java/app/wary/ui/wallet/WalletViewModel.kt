@@ -183,6 +183,7 @@ class WalletViewModel(private val c: AppContainer, private val fixedAddress: Str
                         lastLiquidityUsd = h.liquidityUsd,
                         lastChange24h = h.change24hPercent,
                         lastCheckedEpochSec = now,
+                        lastVerdictEpochSec = report?.snapshot?.fetchedAt?.epochSecond ?: now,
                         topPool = report?.snapshot?.liquidityEventsPool,
                         fromWallet = true,
                     ),

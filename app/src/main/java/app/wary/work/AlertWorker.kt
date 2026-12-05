@@ -107,7 +107,7 @@ class AlertWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
 
         updated.withIndex()
             .filter { it.value.rules.verdictWorsens }
-            .filter { Duration.between(Instant.ofEpochSecond(it.value.lastVerdictAt()), now) > VERDICT_REFRESH }
+            .filter { it.value.verdictRefreshDue(now) }
             .take(MAX_VERDICT_REFRESH)
             .forEach { (index, item) ->
                 val report = runCatching { c.tokens.report(item.mint, forceRefresh = true) }.getOrNull() ?: return@forEach
@@ -116,7 +116,11 @@ class AlertWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
                 if (newLevel.rank() > item.level.rank() && item.level != StoredLevel.UNKNOWN) {
                     alert(item, "${item.symbol ?: "Token"} is now ${report.verdict.title.lowercase()}", report.verdict.reasons.firstOrNull() ?: report.verdict.headline, danger = newLevel == StoredLevel.DANGER)
                 }
-                updated[index] = updated[index].copy(level = newLevel, topPool = report.snapshot.liquidityEventsPool ?: item.topPool)
+                updated[index] = updated[index].copy(
+                    level = newLevel,
+                    topPool = report.snapshot.liquidityEventsPool ?: item.topPool,
+                    lastVerdictEpochSec = now.epochSecond,
+                )
             }
 
         c.store.updateWatchlist { current ->
@@ -139,11 +143,13 @@ class AlertWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
         const val UNIQUE_NOW = "wary-alerts-now"
         private const val MAX_POOL_CHECKS = 10
         private const val MAX_VERDICT_REFRESH = 3
-        private val VERDICT_REFRESH: Duration = Duration.ofHours(6)
     }
 }
 
-private fun WatchItem.lastVerdictAt(): Long = lastCheckedEpochSec?.takeIf { level != StoredLevel.UNKNOWN } ?: 0L
+internal val VERDICT_REFRESH: Duration = Duration.ofHours(6)
+
+internal fun WatchItem.verdictRefreshDue(now: Instant): Boolean =
+    Duration.between(Instant.ofEpochSecond(lastVerdictEpochSec ?: 0L), now) > VERDICT_REFRESH
 
 fun VerdictLevel.toStored(): StoredLevel = when (this) {
     VerdictLevel.DANGER -> StoredLevel.DANGER

@@ -44,6 +44,7 @@ data class WatchItem(
     val lastLiquidityUsd: Double? = null,
     val lastChange24h: Double? = null,
     val lastCheckedEpochSec: Long? = null,
+    val lastVerdictEpochSec: Long? = null,
     val topPool: String? = null,
     val lastRemovalSeenEpochSec: Long? = null,
     val fromWallet: Boolean = false,

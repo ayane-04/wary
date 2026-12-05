@@ -66,7 +66,14 @@ class ReportViewModel(private val c: AppContainer, val mint: String) : ViewModel
             ),
         )
         c.store.updateWatchlist { list ->
-            list.map { if (it.mint == mint) it.copy(level = report.verdict.level.toStored(), topPool = s.liquidityEventsPool ?: it.topPool) else it }
+            list.map {
+                if (it.mint != mint) it
+                else it.copy(
+                    level = report.verdict.level.toStored(),
+                    topPool = s.liquidityEventsPool ?: it.topPool,
+                    lastVerdictEpochSec = if (s.incomplete) it.lastVerdictEpochSec else s.fetchedAt.epochSecond,
+                )
+            }
         }
     }
 
@@ -91,6 +98,7 @@ class ReportViewModel(private val c: AppContainer, val mint: String) : ViewModel
                         lastLiquidityUsd = s.market?.totalReserveUsd,
                         lastChange24h = s.topPool?.priceChange?.get("h24"),
                         lastCheckedEpochSec = Instant.now().epochSecond,
+                        lastVerdictEpochSec = s.fetchedAt.epochSecond,
                         topPool = s.liquidityEventsPool,
                         lastRemovalSeenEpochSec = s.liquidityEvents?.maxOfOrNull { it.timestamp.epochSecond },
                     ),

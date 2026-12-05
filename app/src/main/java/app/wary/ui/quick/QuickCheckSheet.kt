@@ -127,6 +127,7 @@ class QuickCheckViewModel(private val c: AppContainer) : ViewModel() {
                     lastPriceUsd = s.priceUsd, lastLiquidityUsd = s.market?.totalReserveUsd,
                     lastChange24h = s.topPool?.priceChange?.get("h24"),
                     lastCheckedEpochSec = Instant.now().epochSecond,
+                    lastVerdictEpochSec = s.fetchedAt.epochSecond,
                     topPool = s.liquidityEventsPool,
                     lastRemovalSeenEpochSec = s.liquidityEvents?.maxOfOrNull { it.timestamp.epochSecond },
                 ),
