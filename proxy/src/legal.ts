@@ -1,4 +1,4 @@
-export const CONTACT_EMAIL = 'suraj040901@gmail.com';
+export const CONTACT_EMAIL = 'surajsingh040901@gmail.com';
 export const LEGAL_UPDATED = '5 December 2026';
 
 const STYLE = `
