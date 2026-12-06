@@ -206,7 +206,7 @@ private fun WatchRow(item: WatchItem, onOpen: () -> Unit, onEdit: () -> Unit) {
                     )
                 }
                 Text(
-                    "Liquidity ${Format.usdCompact(item.lastLiquidityUsd)} · checked ${Format.ago(item.lastCheckedEpochSec?.let(Instant::ofEpochSecond))}",
+                    "Checked ${Format.ago(item.lastCheckedEpochSec?.let(Instant::ofEpochSecond))}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -256,7 +256,7 @@ private fun RulesSheet(item: WatchItem, onDismiss: () -> Unit, onSave: (AlertRul
                     rules = rules.copy(liquidityRemovalUsd = it)
                 }
             }
-            Choice("Total liquidity drops", listOf(null, 20.0, 30.0, 50.0), rules.liquidityDropPercent, { it?.let { v -> "−${v.toInt()}%" } ?: "Off" }) {
+            Choice("Liquidity drops", listOf(null, 20.0, 30.0, 50.0), rules.liquidityDropPercent, { it?.let { v -> "−${v.toInt()}%" } ?: "Off" }) {
                 rules = rules.copy(liquidityDropPercent = it)
             }
             Choice("Price falls", listOf(null, 10.0, 20.0, 30.0, 50.0), rules.priceDownPercent, { it?.let { v -> "−${v.toInt()}%" } ?: "Off" }) {

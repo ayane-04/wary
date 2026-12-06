@@ -214,7 +214,7 @@ private fun ReadyContent(s: QuickCheckViewModel.UiState.Ready, onOpenToken: (Str
         Column(Modifier.weight(1f)) {
             Text(snap.name ?: "Unknown token", style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(
-                "${snap.symbol?.let { "\$$it · " } ?: ""}${Format.usdPrice(snap.priceUsd)} · liquidity ${Format.usdCompact(snap.market?.totalReserveUsd)}",
+                "${snap.symbol?.let { "\$$it · " } ?: ""}${Format.usdPrice(snap.priceUsd)} · liquidity ${Format.usdCompact(snap.market?.poolLiquidityUsd)}",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

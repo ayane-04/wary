@@ -274,19 +274,20 @@ class RiskEngine {
         // RugCheck's "Low Liquidity" measures the side sellers receive; reserve_in_usd counts both sides.
         val perSide = c.pools.mapNotNull { it.exitLiquidityUsd(s.mint) }
         val estimated = perSide.isEmpty()
-        val exit = if (!estimated) perSide.sum() else market.totalReserveUsd?.div(2)
-        val total = market.totalReserveUsd
+        // total_reserve_in_usd is already one side, and a constant-product pool holds equal value on the other.
+        val exit = if (!estimated) perSide.sum() else market.totalReserveUsd
+        val tokenSide = market.totalReserveUsd
         if (exit == null) return CheckResult("exit-liquidity", "Liquidity", CheckStatus.UNKNOWN, "No liquidity figure available.")
         val ev = buildList {
             add(
                 cg(
-                    if (estimated) "Exit liquidity (est. half of total)" else "Exit liquidity (other side of pools)",
+                    if (estimated) "Exit liquidity (est. equal to the token's side)" else "Exit liquidity (other side of pools)",
                     Format.usdCompact(exit), TOKEN,
-                    if (estimated) "total_reserve_in_usd ÷ 2" else "included[pool].quote_token_liquidity_usd",
+                    if (estimated) "total_reserve_in_usd" else "included[pool].quote_token_liquidity_usd",
                     s.fetchedAt,
                 ),
             )
-            total?.let { add(cg("Total liquidity, both sides", Format.usdCompact(it), TOKEN, "total_reserve_in_usd", s.fetchedAt)) }
+            if (!estimated) tokenSide?.let { add(cg("This token's side of its pools", Format.usdCompact(it), TOKEN, "total_reserve_in_usd", s.fetchedAt)) }
         }
         val exitText = Format.usdCompact(exit)
         return when {
@@ -301,7 +302,7 @@ class RiskEngine {
             )
             else -> CheckResult(
                 "exit-liquidity", "Liquidity", CheckStatus.PASS,
-                "$exitText available to sell into" + (total?.let { " (${Format.usdCompact(it)} total)" } ?: "") + ".", ev,
+                "$exitText available to sell into.", ev,
             )
         }
     }
@@ -603,7 +604,7 @@ class RiskEngine {
             "24h volume is ${String.format(Locale.US, "%.0f", ratio)}× its liquidity: the trading may be artificial.",
             listOf(
                 cg("Volume 24h", Format.usdCompact(volume), TOKEN, "volume_usd.h24", s.fetchedAt),
-                cg("Liquidity", Format.usdCompact(liquidity), TOKEN, "total_reserve_in_usd", s.fetchedAt),
+                cg("This token's side of its pools", Format.usdCompact(liquidity), TOKEN, "total_reserve_in_usd", s.fetchedAt),
             ),
             explainer = "Birdeye: volume far above liquidity (around 50×) is a wash-trading signal, weak on its own.",
         )

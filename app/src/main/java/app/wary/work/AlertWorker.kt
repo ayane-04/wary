@@ -70,7 +70,7 @@ class AlertWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
                 val drop = (1 - currentLiquidity / refLiq) * 100
                 item.rules.liquidityDropPercent?.let { limit ->
                     if (drop >= limit) {
-                        alert(item, "Liquidity drained from $label", "Total liquidity fell ${Format.percent(drop, 0)}: ${Format.usdCompact(refLiq)} → ${Format.usdCompact(currentLiquidity)}. Selling may get much harder.", danger = true)
+                        alert(item, "Liquidity drained from $label", "Liquidity in its pools fell ${Format.percent(drop, 0)} since your alert was set. Selling may get much harder.", danger = true)
                         next = next.copy(refLiquidityUsd = currentLiquidity)
                     }
                 }

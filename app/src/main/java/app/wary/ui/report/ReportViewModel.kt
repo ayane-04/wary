@@ -118,7 +118,7 @@ class ReportViewModel(private val c: AppContainer, val mint: String) : ViewModel
             v.checks.filter { it.status == CheckStatus.FAIL || it.status == CheckStatus.WARN }.take(4).forEach {
                 append("• ${it.summary}\n")
             }
-            s.priceUsd?.let { append("Price ${Format.usdPrice(it)} · liquidity ${Format.usdCompact(s.market?.totalReserveUsd)}\n") }
+            s.priceUsd?.let { append("Price ${Format.usdPrice(it)} · liquidity ${Format.usdCompact(s.market?.poolLiquidityUsd)}\n") }
             append("Mint: $mint\n")
             append("Data by Coingecko API · not financial advice")
         }

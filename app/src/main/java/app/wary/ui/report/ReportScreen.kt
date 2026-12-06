@@ -396,7 +396,7 @@ private fun MarketCard(report: TokenReport) {
     SectionCard(title = "Market") {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row {
-                Stat("Liquidity", Format.usdCompact(m?.totalReserveUsd), Modifier.weight(1f))
+                Stat("Liquidity", Format.usdCompact(m?.poolLiquidityUsd), Modifier.weight(1f))
                 Stat(if (m?.marketCapUsd != null) "Market cap" else "FDV", Format.usdCompact(m?.marketCapUsd ?: m?.fdvUsd), Modifier.weight(1f))
             }
             Row {

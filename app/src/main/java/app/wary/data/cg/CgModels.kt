@@ -59,7 +59,12 @@ data class TokenMarket(
     val lastTradeAt: Instant?,
     val launchpad: Launchpad?,
     val topPools: List<Pool>,
-)
+) {
+    // total_reserve_in_usd covers only this token's side of its pools (Coingecko's token-data notes); a pool's
+    // reserve_in_usd counts both sides, which is what GeckoTerminal shows as liquidity.
+    val poolLiquidityUsd: Double?
+        get() = topPools.mapNotNull { it.reserveUsd }.takeIf { it.isNotEmpty() }?.sum()
+}
 
 data class TxnCounts(val buys: Int, val sells: Int, val buyers: Int?, val sellers: Int?)
 

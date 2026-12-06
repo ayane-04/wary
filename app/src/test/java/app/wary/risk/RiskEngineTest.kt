@@ -276,6 +276,31 @@ class RiskEngineTest {
         assertTrue(v.reasons.size <= 3)
     }
 
+    @Test
+    fun `without pool composition, exit liquidity is the token's side, not half of it`() {
+        val base = snapshot("bonk", BONK, rpc = "mint_bonk.json")
+        val thin = base.copy(market = base.market!!.copy(totalReserveUsd = 2_800.0))
+        val exit = engine.evaluate(thin, CAPTURED_AT).checks.first { it.id == "exit-liquidity" }
+        assertEquals(CheckStatus.WARN, exit.status)
+        assertTrue(exit.summary.contains("\$2.80K"))
+        assertEquals("Exit liquidity (est. equal to the token's side)", exit.evidence.single().label)
+    }
+
+    @Test
+    fun `total_reserve_in_usd is labelled as the token's side, never as a total`() {
+        val v = engine.evaluate(snapshot("bonk", BONK, market = "token_top_pools_composition.json", rpc = "mint_bonk.json"), CAPTURED_AT)
+        val exit = v.checks.first { it.id == "exit-liquidity" }
+        assertFalse(exit.summary.contains("total"))
+        assertEquals("This token's side of its pools", exit.evidence[1].label)
+    }
+
+    @Test
+    fun `liquidity people see counts both sides of the token's pools`() {
+        val market = CgParsers.tokenMarket(Fixtures.json("cg/bonk/token_top_pools_composition.json"))!!
+        assertEquals(409_694.11, market.poolLiquidityUsd!!, 0.01)
+        assertNull(market.copy(topPools = emptyList()).poolLiquidityUsd)
+    }
+
     companion object {
         const val BONK = "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
         const val USDC = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
