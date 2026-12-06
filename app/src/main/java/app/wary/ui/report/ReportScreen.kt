@@ -52,6 +52,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.wary.core.Format
 import app.wary.core.SolanaAddress
@@ -90,6 +91,10 @@ fun ReportScreen(mint: String, swapSide: String?, navigator: Navigator) {
     var showSwap by rememberSaveable { mutableStateOf(swapSide != null) }
     val initialSide = if (swapSide == "sell") SwapSide.SELL else SwapSide.BUY
     val report = state.report
+    LifecycleResumeEffect(vm) {
+        vm.onResume()
+        onPauseOrDispose { }
+    }
 
     Scaffold(
         topBar = {

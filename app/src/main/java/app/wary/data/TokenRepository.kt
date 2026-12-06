@@ -183,7 +183,7 @@ class TokenRepository(
         private val TRANSIENT = setOf(
             ApiException.Kind.RATE_LIMITED, ApiException.Kind.TIMEOUT, ApiException.Kind.OFFLINE, ApiException.Kind.SERVER,
         )
-        private val CACHE_TTL: Duration = Duration.ofMinutes(3)
+        val CACHE_TTL: Duration = Duration.ofMinutes(3)
         const val SYSTEM_PROGRAM = "11111111111111111111111111111111"
         private val QUOTE_ASSETS = setOf(
             SolanaAddress.WRAPPED_SOL,

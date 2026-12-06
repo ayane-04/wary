@@ -5,12 +5,14 @@ import androidx.lifecycle.viewModelScope
 import app.wary.AppContainer
 import app.wary.core.Format
 import app.wary.data.TokenReport
+import app.wary.data.TokenRepository
 import app.wary.data.net.ApiException
 import app.wary.data.store.RecentCheck
 import app.wary.data.store.WatchItem
 import app.wary.risk.CheckStatus
 import app.wary.work.AlertScheduler
 import app.wary.work.toStored
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -19,7 +21,13 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.time.Duration
 import java.time.Instant
+
+// A report that comes back on screen (the same token opened again, or Wary reopened) picks up a newer report the
+// quick check already fetched, or reloads once its data is older than the repository cache.
+internal fun shouldRefresh(shownAt: Instant, cachedAt: Instant?, now: Instant): Boolean =
+    (cachedAt != null && cachedAt.isAfter(shownAt)) || Duration.between(shownAt, now) > TokenRepository.CACHE_TTL
 
 data class ReportState(
     val loading: Boolean = true,
@@ -35,12 +43,20 @@ class ReportViewModel(private val c: AppContainer, val mint: String) : ViewModel
     val watched: StateFlow<Boolean> = c.store.watchlist.map { list -> list.any { it.mint == mint } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
+    private var loadJob: Job? = null
+
     init {
         load(force = false)
     }
 
+    fun onResume() {
+        if (loadJob?.isActive == true) return
+        val shown = _state.value.report ?: return
+        if (shouldRefresh(shown.snapshot.fetchedAt, c.tokens.cached(mint)?.snapshot?.fetchedAt, Instant.now())) load(force = false)
+    }
+
     fun load(force: Boolean) {
-        viewModelScope.launch {
+        loadJob = viewModelScope.launch {
             _state.update { it.copy(loading = it.report == null, refreshing = it.report != null, error = null) }
             try {
                 val report = c.tokens.report(mint, forceRefresh = force)
