@@ -45,8 +45,10 @@ private val tabs = listOf(
 )
 
 class Navigator(private val nav: NavHostController) {
-    // A swap link gets its own entry: reusing a report already on top would keep that entry's closed sheet.
-    fun report(mint: String, swap: String? = null) = nav.navigate(ReportRoute(mint, swap)) { launchSingleTop = swap == null }
+    fun report(mint: String, swap: String? = null) {
+        val top = nav.currentBackStackEntry?.takeIf { it.destination.hasRoute(ReportRoute::class) }
+        nav.navigate(ReportRoute(mint, swap)) { launchSingleTop = reusesTopReport(top?.toRoute<ReportRoute>()?.mint, mint, swap) }
+    }
     fun wallet(address: String) = nav.navigate(WalletViewRoute(address)) { launchSingleTop = true }
     fun scan() = nav.navigate(ScanRoute) { launchSingleTop = true }
     fun settings() = nav.navigate(SettingsRoute) { launchSingleTop = true }
@@ -63,6 +65,10 @@ class Navigator(private val nav: NavHostController) {
 
     var pendingQuery: String? = null
 }
+
+// Single-top matches any report entry on top, together with the view models it already holds, so reusing one for
+// another token showed an old report. A swap link needs its own entry for the sheet.
+internal fun reusesTopReport(topMint: String?, mint: String, swap: String?): Boolean = swap == null && topMint == mint
 
 @Composable
 fun WaryNavHost(pendingLink: DeepLink?, onLinkConsumed: () -> Unit) {
