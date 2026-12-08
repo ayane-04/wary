@@ -11,7 +11,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import app.wary.ui.nav.WaryNavHost
 import app.wary.ui.theme.WaryTheme
-import com.solanamobile.seekerconnect.compose.SeekerConnectDialogs
+import app.wary.wallet.WalletPrompts
 
 class MainActivity : ComponentActivity() {
     private var pendingLink by mutableStateOf<DeepLink?>(null)
@@ -26,7 +26,7 @@ class MainActivity : ComponentActivity() {
                     pendingLink = pendingLink,
                     onLinkConsumed = { pendingLink = null },
                 )
-                SeekerConnectDialogs(container.wallet.dialogs)
+                WalletPrompts(container.wallet)
             }
         }
     }

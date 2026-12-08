@@ -1,6 +1,7 @@
 package app.wary.wallet
 
 import android.app.Application
+import android.os.Build
 import androidx.activity.ComponentActivity
 import app.wary.BuildConfig
 import app.wary.core.SolanaAddress
@@ -33,7 +34,8 @@ class WalletConnection(
     private val store: WaryStore,
     scope: CoroutineScope,
 ) {
-    val dialogs = SeekerConnectDialogState()
+    val seekerDialogs: SeekerConnectDialogState? = if (onSeeker()) SeekerConnectDialogState() else null
+    val prompts = WalletPromptState()
 
     private val identityUri: String = BuildConfig.IDENTITY_URI
     val chain: String = CHAIN
@@ -45,7 +47,7 @@ class WalletConnection(
         ),
         MwaSeekerLink(app),
         SharedPreferencesAuthorizationCache(app),
-        dialogs,
+        seekerDialogs ?: prompts,
     )
 
     val authorization: StateFlow<StoredAuthorization?> = seekerConnect.authorization
@@ -143,6 +145,9 @@ class WalletConnection(
 
     companion object {
         const val CHAIN = "solana:mainnet"
+
+        // Solana Mobile's own check ("Detecting Seeker Users"): a Seeker reports the model "Seeker".
+        fun onSeeker(): Boolean = Build.MODEL.equals("Seeker", ignoreCase = true)
 
         const val SIGN_IN_STATEMENT =
             "Sign in to Wary to check the tokens in this wallet. Signing is free and does not send a transaction."
