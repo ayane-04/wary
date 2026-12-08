@@ -2,6 +2,7 @@ package app.wary.ui.watch
 
 import android.Manifest
 import android.os.Build
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
@@ -17,11 +18,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.NotificationAdd
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Tune
@@ -48,11 +51,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.app.NotificationManagerCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.wary.AppContainer
 import app.wary.core.Format
+import app.wary.core.SampleTokens
 import app.wary.data.store.AlertEvent
 import app.wary.data.store.AlertRules
 import app.wary.data.store.WatchItem
@@ -60,6 +65,7 @@ import app.wary.ui.components.CoinGeckoAttribution
 import app.wary.ui.components.EmptyState
 import app.wary.ui.components.TokenAvatar
 import app.wary.ui.components.VerdictPill
+import app.wary.ui.components.rememberNotificationPermission
 import app.wary.ui.components.waryViewModel
 import app.wary.ui.nav.Navigator
 import app.wary.ui.theme.WaryThemeExt
@@ -102,6 +108,20 @@ fun WatchlistScreen(navigator: Navigator) {
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         permissionGranted = granted
     }
+    val sendTestAlert = rememberNotificationPermission { granted ->
+        permissionGranted = granted
+        val manager = NotificationManagerCompat.from(context)
+        if (granted && manager.areNotificationsEnabled()) {
+            val item = items.firstOrNull()
+            if (item != null) {
+                Notifications.postTest(context, item.mint, item.symbol ?: "the token")
+            } else {
+                Notifications.postTest(context, SampleTokens.BONK, "BONK")
+            }
+        } else {
+            Toast.makeText(context, "Notifications are off for Wary. Turn them on in Android settings.", Toast.LENGTH_LONG).show()
+        }
+    }
     var editing by remember { mutableStateOf<WatchItem?>(null) }
 
     Scaffold(
@@ -138,6 +158,11 @@ fun WatchlistScreen(navigator: Navigator) {
                             Button(onClick = { permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) }, modifier = Modifier.fillMaxWidth()) {
                                 Text("Allow notifications")
                             }
+                        }
+                        TextButton(onClick = sendTestAlert, modifier = Modifier.padding(top = 4.dp)) {
+                            Icon(Icons.Rounded.NotificationAdd, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(8.dp))
+                            Text("Send test alert")
                         }
                     }
                 }

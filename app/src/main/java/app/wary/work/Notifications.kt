@@ -76,4 +76,17 @@ object Notifications {
             .build()
         runCatching { NotificationManagerCompat.from(context).notify(id, notification) }
     }
+
+    fun postTest(context: Context, mint: String, symbol: String) = post(
+        context,
+        TEST_ID,
+        mint,
+        title = "Test alert from Wary",
+        body = "Alerts for tokens you watch arrive like this. View report opens $symbol, and Swap out opens a sell quote.",
+        danger = true,
+    )
+
+    // AlertWorker's ids have their low four bits clear and use id + 1 for the second action, so this never
+    // replaces a real alert.
+    private const val TEST_ID = 7
 }
