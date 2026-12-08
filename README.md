@@ -1,7 +1,49 @@
 # Wary
 
-Wary checks a Solana token before you buy it. Share or select a token address in another app and get a
-plain-English verdict from live Coingecko onchain data and the token's mint account, then swap or watch it.
+Wary checks a Solana token before you buy it. Copy, share or select a token address in another app and get a
+plain-English verdict from live Coingecko onchain data and the token's mint account, with the evidence for each
+line. Then swap through Jupiter, or let Wary watch the token and alert you.
+
+Demo video: [youtu.be/xoVefxHxqmc](https://youtu.be/xoVefxHxqmc), filmed on an Android phone with Wary 1.0.3 on
+6 Dec 2026.
+
+## What happened with QRL
+
+- 6 Dec 2026, 11:15 IST: GeckoTerminal gave QRL, a three-hour-old token copying a listed coin's ticker, a score
+  of 84 out of 100. Wary's check said "High risk": none of its main pool's liquidity was locked, so the creator
+  could pull it at any time.
+- About an hour later, $160.1K of liquidity was pulled from that pool and the price fell 99.7%.
+- Wary was watching QRL. Its alert fired at 12:13 IST: "$160.1K removed from its main pool 1 min ago."
+
+Every number in the video is what Wary or GeckoTerminal showed at the time.
+[docs/verdict-rules.md](docs/verdict-rules.md) gives the source of every threshold Wary uses.
+
+## Test it in 2 minutes
+
+1. Install `wary-1.0.4.apk` from the [latest release](../../releases/latest) on Android 8.0 or later.
+2. Install Solana Mobile's Fake Wallet, [`fakewallet-v1-release.apk`](https://github.com/solana-mobile/mobile-wallet-adapter/releases/download/v2.2.1/fakewallet-v1-release.apk)
+   from the Mobile Wallet Adapter releases. With a phone or emulator connected over adb,
+   `npx solana-mobile@latest device install fakewallet` also installs it.
+3. Open Wary, go to the Wallet tab, tap **Connect & sign in with wallet** and approve in Fake Wallet. Sign-in is
+   a free message the wallet signs. No transaction is sent.
+4. On the Check tab, tap **BONK** under the search box, then **Buy** to see Jupiter's quote checked against
+   Coingecko's price. Fake Wallet holds no SOL, so stop at the quote. QRL, in the same row, opens the token from
+   the story above.
+
+Swaps are real mainnet transactions and need a wallet with SOL.
+
+## Only on a phone
+
+- Quick Settings tile: copy an address in any app, tap "Check copied token", and the verdict opens over that
+  app. "Add tile" in Wary's settings puts it in Quick Settings.
+- Share target: share a pump.fun, DEX Screener, Birdeye or Jupiter link to Wary.
+- Text selection: select an address in Chrome and tap "Check with Wary".
+- QR scan: "Scan QR" on the Check tab reads a token address, a Solana Pay link or a token page link.
+- Home screen widget (Glance): watched tokens with their verdicts, and a button that checks the copied token.
+  "Add widget" in Wary's settings places it.
+- Background alerts: about every 15 minutes, even with Wary closed, for liquidity pulled or drained, price moves
+  and a verdict that gets worse. Each alert has "View report" and "Swap out" buttons, and "Send test alert" on
+  the Alerts tab shows one.
 
 <p>
 <img src="docs/screenshots/1-quick-check.png" width="200" alt="Quick check sheet opened from a shared pump.fun link">
@@ -9,21 +51,6 @@ plain-English verdict from live Coingecko onchain data and the token's mint acco
 <img src="docs/screenshots/3-swap.png" width="200" alt="Jupiter quote with a price check against Coingecko">
 <img src="docs/screenshots/4-alerts.png" width="200" alt="Watched tokens and their alert rules">
 </p>
-
-## Why
-
-Someone in a group chat posts a token address and says it will run. Copy it and tap the **Check copied
-token** tile, or share a link to Wary, and the verdict opens on top of the chat. A young token in the test
-fixtures (captured 5 Dec 2026) comes back **High risk**: the developer's wallet holds 88% of the supply, only
-25 wallets hold any, and the price fell 99.99% in a day. Every line shows the field and endpoint it came
-from, and [docs/verdict-rules.md](docs/verdict-rules.md) gives the source of each threshold.
-
-## Install
-
-Download the APK from the [latest release](../../releases/latest) and open it on Android 8.0 or later. To
-sign in without a real wallet, first install Solana Mobile's Fake Wallet (`fakewallet-v1-release.apk` from
-the [Mobile Wallet Adapter releases](https://github.com/solana-mobile/mobile-wallet-adapter/releases)).
-Swaps are real mainnet transactions and need a wallet with SOL.
 
 ## Build
 
@@ -64,7 +91,8 @@ sees the key.
 ## How Solana Mobile is used
 
 - **Seeker Connect** (`com.solanamobile:seeker-connect` 0.2.0, on Mobile Wallet Adapter 2.1.1): one-step
-  connect and Sign In With Solana. On a Seeker it uses the built-in wallet, elsewhere any MWA wallet.
+  connect and Sign In With Solana. On a Seeker it uses the built-in wallet and Seeker Connect's own prompts;
+  elsewhere any MWA wallet, with prompts in Mobile Wallet Adapter's wording.
 - **Signing swaps**: Jupiter's transaction is signed through MWA, with `signTransactions` when the wallet
   supports it and `signAndSendTransactions` otherwise.
 - **Verified app identity**: the proxy serves `/.well-known/assetlinks.json` for the release certificate,
@@ -82,8 +110,8 @@ sees the key.
 - Coingecko reports liquidity events only for PumpSwap and Meteora DAMM v2 pools, so "liquidity pulled" covers those.
 - The SGT badge is checked on the device only. It is not proof for entitlements.
 - Mint accounts and balances come from public Solana RPC endpoints, which rate-limit heavy use.
-- The proxy caps Coingecko calls per client, and a wallet scan checks its 15 largest tokens with about 6 calls
-  each, so a large wallet can take up to a minute.
+- The proxy caps Coingecko calls per client, so a wallet scan checks its 15 largest tokens on its own (about 6
+  calls each, up to a minute for a large wallet) and any other token when you tap it.
 - Fake Wallet starts with no SOL, so with it you can sign in and get quotes but not swap.
 
 Data by [Coingecko API](https://www.coingecko.com/en/api?utm_source=wary&utm_medium=referral). Swaps
