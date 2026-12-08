@@ -52,6 +52,7 @@ import app.wary.ui.components.CheckRow
 import app.wary.ui.components.CoinGeckoAttribution
 import app.wary.ui.components.TokenAvatar
 import app.wary.ui.components.VerdictHero
+import app.wary.ui.components.rememberNotificationPermission
 import app.wary.ui.components.waryViewModel
 import app.wary.work.AlertScheduler
 import app.wary.work.toStored
@@ -152,6 +153,7 @@ fun QuickCheckSheet(
 ) {
     val vm = waryViewModel { QuickCheckViewModel(it) }
     val state by vm.state.collectAsStateWithLifecycle()
+    val askNotifications = rememberNotificationPermission()
     LaunchedEffect(input) { input?.let(vm::check) }
     val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
@@ -198,7 +200,10 @@ fun QuickCheckSheet(
                     }
                     CoinGeckoAttribution()
                 }
-                is QuickCheckViewModel.UiState.Ready -> ReadyContent(s, onOpenToken, vm::watch)
+                is QuickCheckViewModel.UiState.Ready -> ReadyContent(s, onOpenToken) {
+                    askNotifications()
+                    vm.watch()
+                }
             }
         }
     }

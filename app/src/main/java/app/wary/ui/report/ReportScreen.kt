@@ -73,6 +73,7 @@ import app.wary.ui.components.Stat
 import app.wary.ui.components.TokenAvatar
 import app.wary.ui.components.VerdictHero
 import app.wary.ui.components.openUrl
+import app.wary.ui.components.rememberNotificationPermission
 import app.wary.ui.components.waryViewModel
 import app.wary.ui.nav.Navigator
 import app.wary.ui.swap.SwapSheet
@@ -91,6 +92,7 @@ fun ReportScreen(mint: String, swapSide: String?, navigator: Navigator) {
     var showSwap by rememberSaveable { mutableStateOf(swapSide != null) }
     val initialSide = if (swapSide == "sell") SwapSide.SELL else SwapSide.BUY
     val report = state.report
+    val askNotifications = rememberNotificationPermission()
     LifecycleResumeEffect(vm) {
         vm.onResume()
         onPauseOrDispose { }
@@ -134,7 +136,10 @@ fun ReportScreen(mint: String, swapSide: String?, navigator: Navigator) {
                     watched = watched,
                     refreshing = state.refreshing,
                     onBuy = { showSwap = true },
-                    onWatch = vm::toggleWatch,
+                    onWatch = {
+                        if (!watched) askNotifications()
+                        vm.toggleWatch()
+                    },
                     onOpen = { openUrl(context, it) },
                 )
                 state.loading -> LoadingReport()

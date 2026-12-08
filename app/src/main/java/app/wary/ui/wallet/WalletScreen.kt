@@ -58,6 +58,7 @@ import app.wary.ui.components.Placeholder
 import app.wary.ui.components.TokenAvatar
 import app.wary.ui.components.VerdictPill
 import app.wary.ui.components.openUrl
+import app.wary.ui.components.rememberNotificationPermission
 import app.wary.ui.components.waryViewModel
 import app.wary.ui.nav.Navigator
 import app.wary.ui.theme.WaryThemeExt
@@ -72,6 +73,7 @@ fun WalletScreen(navigator: Navigator) {
     val state by vm.state.collectAsStateWithLifecycle()
     val session by vm.session.collectAsStateWithLifecycle()
     val activity = LocalActivity.current as? ComponentActivity
+    val askNotifications = rememberNotificationPermission()
 
     Scaffold(
         topBar = {
@@ -101,7 +103,10 @@ fun WalletScreen(navigator: Navigator) {
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = padding.calculateTopPadding(), bottom = 24.dp),
                 onOpen = { navigator.report(it) },
                 onCheck = vm::checkToken,
-                onWatchFlagged = vm::watchFlagged,
+                onWatchFlagged = {
+                    askNotifications()
+                    vm.watchFlagged()
+                },
                 onRetry = vm::rescan,
                 signedIn = true,
             )
@@ -114,6 +119,7 @@ fun WalletScreen(navigator: Navigator) {
 fun WalletViewScreen(address: String, navigator: Navigator) {
     val vm = waryViewModel(key = "wallet-view-$address") { WalletViewModel(it, fixedAddress = address) }
     val state by vm.state.collectAsStateWithLifecycle()
+    val askNotifications = rememberNotificationPermission()
     Scaffold(
         topBar = {
             TopAppBar(
@@ -129,7 +135,10 @@ fun WalletViewScreen(address: String, navigator: Navigator) {
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = padding.calculateTopPadding(), bottom = 24.dp),
             onOpen = { navigator.report(it) },
             onCheck = vm::checkToken,
-            onWatchFlagged = vm::watchFlagged,
+            onWatchFlagged = {
+                askNotifications()
+                vm.watchFlagged()
+            },
             onRetry = vm::rescan,
             signedIn = false,
         )
