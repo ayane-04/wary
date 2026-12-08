@@ -20,6 +20,7 @@ import app.wary.work.toStored
 import com.solanamobile.seekerconnect.SeekerConnectException
 import com.solanamobile.seekerconnect.WalletAvailability
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -46,8 +47,14 @@ data class WalletUiState(
     val scan: WalletScan? = null,
     val scanError: String? = null,
     val risks: Map<String, HoldingRisk> = emptyMap(),
-    val riskTotal: Int = 0,
-)
+    val riskTargets: Set<String> = emptySet(),
+) {
+    val riskTotal: Int get() = riskTargets.size
+
+    fun isChecking(mint: String): Boolean = mint in riskTargets && mint !in risks
+
+    fun canCheck(holding: Holding): Boolean = !scanning && !holding.isNative && holding.mint !in riskTargets
+}
 
 class WalletViewModel(private val c: AppContainer, private val fixedAddress: String? = null) : ViewModel() {
     private val _state = MutableStateFlow(WalletUiState())
@@ -58,6 +65,8 @@ class WalletViewModel(private val c: AppContainer, private val fixedAddress: Str
     val availability: WalletAvailability = c.wallet.availability()
 
     private var scanJob: Job? = null
+    private val checkJobs = mutableListOf<Job>()
+    private val gate = Semaphore(2)
 
     init {
         if (fixedAddress != null) {
@@ -115,8 +124,17 @@ class WalletViewModel(private val c: AppContainer, private val fixedAddress: Str
             return
         }
         scanJob?.cancel()
+        checkJobs.forEach { it.cancel() }
+        checkJobs.clear()
         scanJob = viewModelScope.launch {
-            _state.update { it.copy(scanning = true, scanError = null, risks = if (force) emptyMap() else it.risks) }
+            _state.update {
+                it.copy(
+                    scanning = true,
+                    scanError = null,
+                    risks = if (force) emptyMap() else it.risks,
+                    riskTargets = if (force) emptySet() else it.risks.keys,
+                )
+            }
             awaitForeground()
             val scan = try {
                 c.wallets.scan(address)
@@ -124,41 +142,50 @@ class WalletViewModel(private val c: AppContainer, private val fixedAddress: Str
                 _state.update { it.copy(scanning = false, scanError = e.userMessage) }
                 return@launch
             }
-            _state.update { it.copy(scanning = false, scan = scan) }
+            val targets = autoCheckTargets(scan.holdings)
+            val held = scan.holdings.filter { !it.isNative }.map { it.mint }.toSet()
+            _state.update { s ->
+                s.copy(
+                    scanning = false,
+                    scan = scan,
+                    risks = s.risks.filterKeys { it in held },
+                    riskTargets = s.riskTargets.filterTo(mutableSetOf()) { it in held } + targets,
+                )
+            }
             if (fixedAddress == null) {
                 c.store.setSeekerStatus(SeekerStatus(address, scan.seekerGenesisMints, Instant.now().epochSecond))
             }
-            riskScan(scan.holdings, force)
+            coroutineScope {
+                targets.forEach { mint -> launch { checkHolding(mint, force) } }
+            }
         }
     }
 
-    private suspend fun riskScan(holdings: List<Holding>, force: Boolean) {
-        val targets = holdings.filter { !it.isNative }
-            .sortedByDescending { it.valueUsd ?: 0.0 }
-            .take(MAX_RISK_CHECKS)
-        _state.update { it.copy(riskTotal = targets.size) }
-        val gate = Semaphore(2)
-        targets.map { holding ->
-            viewModelScope.launch {
-                gate.withPermit {
-                    val risk = try {
-                        var report = c.tokens.report(holding.mint, forceRefresh = force)
-                        if (report.snapshot.incomplete) {
-                            delay((report.snapshot.retryAfterSeconds ?: 0).coerceIn(5, 60) * 1_000)
-                            report = c.tokens.report(holding.mint, forceRefresh = true)
-                        }
-                        if (report.snapshot.incomplete) {
-                            HoldingRisk(null, "Coingecko didn't answer in time. Rescan to check it.")
-                        } else {
-                            HoldingRisk(report.verdict, imageUrl = report.snapshot.imageUrl, symbol = report.snapshot.symbol)
-                        }
-                    } catch (e: ApiException) {
-                        HoldingRisk(null, e.userMessage)
-                    }
-                    _state.update { it.copy(risks = it.risks + (holding.mint to risk)) }
+    fun checkToken(mint: String) {
+        val current = _state.value
+        if (current.scan?.holdings?.any { it.mint == mint && current.canCheck(it) } != true) return
+        _state.update { it.copy(riskTargets = it.riskTargets + mint) }
+        checkJobs += viewModelScope.launch { checkHolding(mint, force = false) }
+    }
+
+    private suspend fun checkHolding(mint: String, force: Boolean) {
+        gate.withPermit {
+            val risk = try {
+                var report = c.tokens.report(mint, forceRefresh = force)
+                if (report.snapshot.incomplete) {
+                    delay((report.snapshot.retryAfterSeconds ?: 0).coerceIn(5, 60) * 1_000)
+                    report = c.tokens.report(mint, forceRefresh = true)
                 }
+                if (report.snapshot.incomplete) {
+                    HoldingRisk(null, "Coingecko didn't answer in time. Rescan to check it.")
+                } else {
+                    HoldingRisk(report.verdict, imageUrl = report.snapshot.imageUrl, symbol = report.snapshot.symbol)
+                }
+            } catch (e: ApiException) {
+                HoldingRisk(null, e.userMessage)
             }
-        }.forEach { it.join() }
+            _state.update { if (mint in it.riskTargets) it.copy(risks = it.risks + (mint to risk)) else it }
+        }
     }
 
     fun watchFlagged() {
@@ -195,6 +222,13 @@ class WalletViewModel(private val c: AppContainer, private val fixedAddress: Str
     }
 
     companion object {
+        // A check costs about six Coingecko calls, so beyond the largest holdings a token is checked when tapped.
         const val MAX_RISK_CHECKS = 15
+
+        internal fun autoCheckTargets(holdings: List<Holding>): List<String> =
+            holdings.filter { !it.isNative }
+                .sortedByDescending { it.valueUsd ?: 0.0 }
+                .take(MAX_RISK_CHECKS)
+                .map { it.mint }
     }
 }

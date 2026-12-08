@@ -100,6 +100,7 @@ fun WalletScreen(navigator: Navigator) {
                 owner = session.address,
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = padding.calculateTopPadding(), bottom = 24.dp),
                 onOpen = { navigator.report(it) },
+                onCheck = vm::checkToken,
                 onWatchFlagged = vm::watchFlagged,
                 onRetry = vm::rescan,
                 signedIn = true,
@@ -127,6 +128,7 @@ fun WalletViewScreen(address: String, navigator: Navigator) {
             owner = address,
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = padding.calculateTopPadding(), bottom = 24.dp),
             onOpen = { navigator.report(it) },
+            onCheck = vm::checkToken,
             onWatchFlagged = vm::watchFlagged,
             onRetry = vm::rescan,
             signedIn = false,
@@ -192,6 +194,7 @@ fun HoldingsContent(
     owner: String?,
     contentPadding: PaddingValues,
     onOpen: (String) -> Unit,
+    onCheck: (String) -> Unit,
     onWatchFlagged: () -> Unit,
     onRetry: () -> Unit,
     signedIn: Boolean,
@@ -239,9 +242,14 @@ fun HoldingsContent(
                     item { EmptyState(Icons.Rounded.AccountBalanceWallet, "No tokens yet", "This wallet holds no SOL or SPL tokens.") }
                 }
                 items(scan.holdings, key = { it.mint }) { holding ->
-                    HoldingRow(holding, state.risks[holding.mint], checking = state.risks[holding.mint] == null && !holding.isNative && state.riskTotal > 0) {
-                        if (!holding.isNative) onOpen(holding.mint)
-                    }
+                    val canCheck = state.canCheck(holding)
+                    HoldingRow(
+                        holding,
+                        state.risks[holding.mint],
+                        checking = state.isChecking(holding.mint),
+                        canCheck = canCheck,
+                        onClick = { if (canCheck) onCheck(holding.mint) else onOpen(holding.mint) },
+                    )
                 }
                 if (scan.unpricedCount > 0) {
                     item {
@@ -263,17 +271,38 @@ fun HoldingsContent(
 private fun RiskSummary(state: WalletUiState) {
     if (state.riskTotal == 0) return
     val done = state.risks.size
+    val failed = state.risks.values.count { it.verdict == null }
+    val checked = done - failed
+    val tokens = state.scan?.holdings?.count { !it.isNative } ?: state.riskTotal
     val danger = state.risks.values.count { it.verdict?.level == VerdictLevel.DANGER }
     val caution = state.risks.values.count { it.verdict?.level == VerdictLevel.CAUTION }
     Column {
         Text(
-            if (done < state.riskTotal) "Checking tokens… $done of ${state.riskTotal}"
-            else "Checked ${state.riskTotal} tokens: $danger high risk, $caution caution",
+            when {
+                done < state.riskTotal -> "Checking tokens… $done of ${state.riskTotal}"
+                tokens > checked -> "Checked $checked of $tokens tokens: $danger high risk, $caution caution"
+                else -> "Checked $checked tokens: $danger high risk, $caution caution"
+            },
             style = MaterialTheme.typography.bodyMedium,
         )
         if (done < state.riskTotal) {
             Spacer(Modifier.height(6.dp))
             LinearProgressIndicator(progress = { done.toFloat() / state.riskTotal }, modifier = Modifier.fillMaxWidth())
+        } else if (failed > 0) {
+            Text(
+                "$failed couldn't be checked. Rescan to try again.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.error,
+                modifier = Modifier.padding(top = 4.dp),
+            )
+        }
+        if (tokens > state.riskTotal) {
+            Text(
+                "Wary checks the ${WalletViewModel.MAX_RISK_CHECKS} largest on its own. Tap any other token to check it.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 4.dp),
+            )
         }
     }
 }
@@ -312,12 +341,12 @@ private fun SkrCard(holding: Holding, onStake: () -> Unit) {
 }
 
 @Composable
-private fun HoldingRow(holding: Holding, risk: HoldingRisk?, checking: Boolean, onClick: () -> Unit) {
+private fun HoldingRow(holding: Holding, risk: HoldingRisk?, checking: Boolean, canCheck: Boolean, onClick: () -> Unit) {
     val v = WaryThemeExt.verdict
     Row(
         Modifier
             .fillMaxWidth()
-            .clickable(enabled = !holding.isNative, onClick = onClick)
+            .clickable(enabled = !holding.isNative, onClickLabel = if (canCheck) "Check token" else "Open report", onClick = onClick)
             .padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -345,6 +374,7 @@ private fun HoldingRow(holding: Holding, risk: HoldingRisk?, checking: Boolean, 
                 }
                 checking -> CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
                 risk?.error != null -> Text("Check failed", style = MaterialTheme.typography.labelSmall, color = v.unknown)
+                canCheck -> Text("Tap to check", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                 else -> Text(
                     holding.change24hPercent?.let { Format.percentSigned(it) } ?: "",
                     style = MaterialTheme.typography.labelMedium,
