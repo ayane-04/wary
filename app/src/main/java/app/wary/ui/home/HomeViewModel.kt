@@ -3,6 +3,7 @@ package app.wary.ui.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.wary.AppContainer
+import app.wary.core.OffensiveNames
 import app.wary.core.TokenInputParser
 import app.wary.data.Resolution
 import app.wary.data.cg.Pool
@@ -86,7 +87,7 @@ class HomeViewModel(private val c: AppContainer) : ViewModel() {
             _state.update { it.copy(freshLoading = true, freshError = null) }
             try {
                 val pools = c.coinGecko.newPools()
-                    .filter { it.baseTokenAddress != null }
+                    .filter { it.baseTokenAddress != null && !OffensiveNames.isOffensive(it.name) }
                     .distinctBy { it.baseTokenAddress }
                     .take(8)
                 _state.update { it.copy(fresh = pools, freshLoading = false, freshAt = Instant.now()) }
