@@ -9,8 +9,10 @@ import app.wary.core.awaitForeground
 import app.wary.swap.SwapException
 import app.wary.swap.SwapOutcome
 import app.wary.swap.SwapQuote
+import app.wary.swap.SwapService
 import app.wary.swap.SwapSide
 import app.wary.wallet.WalletConnection
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -35,6 +37,7 @@ data class SwapUiState(
     val executing: Boolean = false,
     val outcome: SwapOutcome? = null,
     val error: String? = null,
+    val requote: Boolean = false,
 )
 
 class SwapViewModel(
@@ -130,15 +133,27 @@ class SwapViewModel(
     fun swap(activity: ComponentActivity) {
         val quote = _state.value.quote ?: return
         activity.lifecycleScope.launch {
-            _state.update { it.copy(executing = true, error = null, outcome = null) }
+            _state.update { it.copy(executing = true, error = null, requote = false, outcome = null) }
             try {
                 val outcome = c.swaps.execute(activity, c.wallet, quote)
                 _state.update { it.copy(executing = false, outcome = outcome) }
                 c.wallet.session.value.address?.let { loadBalances(it) }
             } catch (e: SwapException) {
-                _state.update { it.copy(executing = false, error = if (e.cancelled) null else e.message) }
+                _state.update { it.copy(executing = false, error = if (e.cancelled) null else e.message, requote = e.requote) }
+            } catch (e: CancellationException) {
+                // The screen went away mid-swap (rotation, for one); the view model outlives it, and the transaction
+                // may already be on its way.
+                _state.update { it.copy(executing = false, error = SwapService.UNCONFIRMED) }
+                throw e
+            } catch (e: Exception) {
+                _state.update { it.copy(executing = false, error = SwapService.NOT_SWAPPED, requote = true) }
             }
         }
+    }
+
+    fun refreshQuote() {
+        _state.update { it.copy(error = null, requote = false, quote = null) }
+        requestQuote(immediate = true)
     }
 
     private fun trimAmount(value: Double): String =

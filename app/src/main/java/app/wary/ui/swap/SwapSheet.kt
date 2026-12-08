@@ -145,7 +145,14 @@ fun SwapSheet(report: TokenReport, onDismiss: () -> Unit, initialSide: SwapSide 
             }
 
             state.outcome?.let { OutcomeCard(it) { sig -> openUrl(context, "https://solscan.io/tx/$sig") } }
-            state.error?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }
+            state.error?.let { message ->
+                Column {
+                    Text(message, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+                    if (state.requote) {
+                        TextButton(onClick = vm::refreshQuote, enabled = !state.quoting) { Text("Get a fresh quote") }
+                    }
+                }
+            }
 
             val canSwap = state.quote != null && !state.executing && !state.quoting &&
                 (!flagged || state.side == SwapSide.SELL || state.riskAcknowledged)

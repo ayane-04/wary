@@ -23,6 +23,7 @@ class ApiException(
     message: String,
     val retryAfterSeconds: Long? = null,
     cause: Throwable? = null,
+    val body: String? = null,
 ) : Exception(message, cause) {
     enum class Kind { OFFLINE, TIMEOUT, NOT_FOUND, RATE_LIMITED, SERVER, BAD_RESPONSE, CLIENT, NOT_CONFIGURED }
 
@@ -101,6 +102,7 @@ class Http(val client: OkHttpClient) {
                     httpCode = res.code,
                     message = "HTTP ${res.code} for ${request.url.encodedPath}: ${text.take(300)}",
                     retryAfterSeconds = res.header("Retry-After")?.trim()?.toLongOrNull(),
+                    body = text.take(4_000),
                 )
             }
             return try {

@@ -56,7 +56,7 @@ sealed interface SwapOutcome {
     data class Pending(override val signature: String) : SwapOutcome
 }
 
-class SwapException(message: String, val cancelled: Boolean = false) : Exception(message)
+class SwapException(message: String, val cancelled: Boolean = false, val requote: Boolean = false) : Exception(message)
 
 class SwapService(
     private val jupiter: JupiterApi,
@@ -74,7 +74,7 @@ class SwapService(
         } catch (e: ApiException) {
             throw SwapException(jupiterMessage(e))
         }
-        if (order.outAmount <= BigInteger.ZERO) throw SwapException(order.errorMessage ?: "Jupiter found no route for this token.")
+        if (order.outAmount <= BigInteger.ZERO) throw SwapException("Jupiter found no route for this token.")
         val inUi = fromRaw(order.inAmount, inDecimals)
         val outUi = fromRaw(order.outAmount, outDecimals)
 
@@ -117,8 +117,8 @@ class SwapService(
         } catch (e: ApiException) {
             throw SwapException(jupiterMessage(e))
         }
-        val tx = order.transaction ?: throw SwapException(friendlyOrderError(order.errorMessage))
-        val requestId = order.requestId ?: throw SwapException("Jupiter did not return a request id.")
+        val tx = order.transaction ?: throw orderFailure(order.errorCode, order.router, order.errorMessage, quote.side, quote.tokenSymbol)
+        val requestId = order.requestId ?: throw SwapException(NOT_SWAPPED, requote = true)
         val signed = wallet.signOnly(activity, listOf(Base64.getDecoder().decode(tx))).getOrElse { throw walletFailure(it) }.single()
         awaitForeground()
         val result = jupiter.execute(Base64.getEncoder().encodeToString(signed), requestId)
@@ -126,7 +126,9 @@ class SwapService(
             val outDecimals = if (quote.side == SwapSide.BUY) null else SOL_DECIMALS
             return SwapOutcome.Landed(result.signature!!, result.outputAmountResult?.let { raw -> outDecimals?.let { fromRaw(raw, it) } })
         }
-        throw SwapException("Swap failed: ${result.error ?: result.status ?: "unknown error"}${result.code?.let { " (code $it)" } ?: ""}")
+        val signature = result.signature
+        if (signature != null && mayHaveLanded(result.code, result.transportError)) return awaitSignature(signature, quote)
+        throw executeFailure(result.code, result.transportError, quote.side, quote.tokenSymbol)
     }
 
     private suspend fun executeV1(activity: ComponentActivity, wallet: WalletConnection, owner: String, quote: SwapQuote): SwapOutcome {
@@ -136,12 +138,16 @@ class SwapService(
             throw SwapException(jupiterMessage(e))
         }
         val signature = wallet.signAndSend(activity, listOf(Base64.getDecoder().decode(swap.transaction)))
-            .getOrElse { throw walletFailure(it) }.single()
+            .getOrElse { throw walletFailure(it) }.firstOrNull() ?: throw SwapException(UNCONFIRMED)
         awaitForeground()
+        return awaitSignature(signature, quote)
+    }
+
+    private suspend fun awaitSignature(signature: String, quote: SwapQuote): SwapOutcome {
         repeat(30) {
             delay(2_000)
             val status = runCatching { rpc.getSignatureStatus(signature) }.getOrNull()
-            if (status?.err != null) throw SwapException("The transaction failed on chain. Signature: $signature")
+            if (status?.err != null) throw chainFailure(status.err.toString(), quote.side, quote.tokenSymbol)
             if (status?.confirmationStatus == "confirmed" || status?.confirmationStatus == "finalized") {
                 return SwapOutcome.Confirmed(signature)
             }
@@ -212,12 +218,67 @@ class SwapService(
             return PriceCheck(valueIn, valueOut, gap, status, message)
         }
 
-        private fun friendlyOrderError(message: String?): String = when {
-            message == null -> "Jupiter could not build this swap."
-            message.contains("insufficient", ignoreCase = true) ->
-                "Not enough balance in this wallet for this swap and its fees."
-            else -> "Jupiter could not build this swap: $message"
+        const val PRICE_CHANGED = "The price changed. Get a fresh quote."
+        const val PRICE_MOVED = "The price moved more than the swap allowed, so it was cancelled. Get a fresh quote."
+        const val NOT_SWAPPED = "The swap didn't go through. Get a fresh quote and try again."
+        const val FAILED_ON_CHAIN = "The swap failed on chain and nothing was swapped. Get a fresh quote and try again."
+        const val UNCONFIRMED = "Wary couldn't confirm this swap. Check your wallet's activity before you try again."
+        const val BUSY = "Jupiter is busy. Wait a few seconds and try again."
+
+        // Jupiter's /execute codes (Swap API V2 and Ultra references). These end before anything lands: -1 order
+        // missing or expired, -2 to -5 malformed request, -1002 and -1003 invalid or unsigned transaction, -1004
+        // invalid block height, -1005 expired before landing, -1007 wallet not eligible for gasless, -2002 to -2004
+        // bad RFQ payload, expired or rejected quote. Positive codes are its swap program's errors from a
+        // transaction that landed and failed: 6001 slippage exceeded, 6017 exact-out amount missed, 6024
+        // insufficient funds. Any other answer, -1000 "failed to land" and -1006 "timed out" included, leaves the
+        // outcome open, so a returned signature is looked up on chain before saying anything.
+        private val STALE_CODES = setOf(-1, -1004, -1005, -2003)
+        private val REJECTED_CODES = setOf(-2, -3, -4, -5, -1002, -1003, -1007, -2002, -2004)
+        private val SLIPPAGE_CODES = setOf(6001, 6017)
+        private const val INSUFFICIENT_FUNDS = 6024
+        private val TOP_UP = Regex("""Top up\s+([0-9]+(?:\.[0-9]+)?)\s*SOL""", RegexOption.IGNORE_CASE)
+
+        fun mayHaveLanded(code: Int?, transport: ApiException.Kind?): Boolean = when {
+            transport == ApiException.Kind.RATE_LIMITED -> false
+            code in STALE_CODES || code in REJECTED_CODES -> false
+            transport == null && code != null && code > 0 -> false
+            else -> true
         }
+
+        fun executeFailure(code: Int?, transport: ApiException.Kind?, side: SwapSide, symbol: String): SwapException = when {
+            transport == ApiException.Kind.RATE_LIMITED -> SwapException(BUSY)
+            code in STALE_CODES -> SwapException(PRICE_CHANGED, requote = true)
+            code in REJECTED_CODES -> SwapException(NOT_SWAPPED, requote = true)
+            transport == null && code in SLIPPAGE_CODES -> SwapException(PRICE_MOVED, requote = true)
+            transport == null && code == INSUFFICIENT_FUNDS -> SwapException(notEnough(side, symbol))
+            transport == null && code != null && code > 0 -> SwapException(FAILED_ON_CHAIN, requote = true)
+            else -> SwapException(UNCONFIRMED)
+        }
+
+        // /order's errorCode means different things per router (Jupiter's Order & Execute page): for the aggregator
+        // routers 1 is insufficient funds, 2 insufficient SOL for gas, 3 below the gasless minimum; for JupiterZ 1 is
+        // insufficient balance.
+        fun orderFailure(errorCode: Int?, router: String?, message: String?, side: SwapSide, symbol: String): SwapException {
+            val rfq = router.equals("jupiterz", ignoreCase = true)
+            val text = message.orEmpty()
+            return when {
+                (!rfq && errorCode == 2) || text.contains("SOL for gas", ignoreCase = true) -> SwapException(
+                    TOP_UP.find(text)?.groupValues?.get(1)
+                        ?.let { "Not enough SOL for network fees. Add about $it SOL and try again." }
+                        ?: "Not enough SOL for network fees.",
+                )
+                errorCode == 1 || text.contains("insufficient", ignoreCase = true) -> SwapException(notEnough(side, symbol))
+                !rfq && errorCode == 3 -> SwapException("Add some SOL for network fees, or swap a larger amount.")
+                else -> SwapException(NOT_SWAPPED, requote = true)
+            }
+        }
+
+        fun chainFailure(error: String, side: SwapSide, symbol: String): SwapException =
+            if (error.contains("InsufficientFunds")) SwapException(notEnough(side, symbol)) else SwapException(FAILED_ON_CHAIN, requote = true)
+
+        private fun notEnough(side: SwapSide, symbol: String): String =
+            if (side == SwapSide.BUY) "Not enough SOL for this swap and its network fees."
+            else "Not enough $symbol in this wallet, or not enough SOL for the network fee."
 
         private fun jupiterMessage(e: ApiException): String {
             val raw = e.message.orEmpty()

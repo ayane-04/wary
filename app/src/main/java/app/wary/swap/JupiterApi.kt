@@ -51,6 +51,7 @@ class JupiterApi(private val http: Http, private val base: String = "https://api
         val error: String?,
         val inputAmountResult: BigInteger?,
         val outputAmountResult: BigInteger?,
+        val transportError: ApiException.Kind? = null,
     ) {
         val success: Boolean get() = status.equals("Success", ignoreCase = true) && signature != null
     }
@@ -98,9 +99,17 @@ class JupiterApi(private val http: Http, private val base: String = "https://api
         val o = try {
             http.postJson("$base/swap/v2/execute", AppJson.encodeToString(JsonObject.serializer(), body)).asObject()
         } catch (e: ApiException) {
-            val text = e.message.orEmpty()
-            return ExecuteResult("Failed", null, e.httpCode, text.substringAfter(": ", text).take(200), null, null)
-        } ?: throw ApiException(ApiException.Kind.BAD_RESPONSE, message = "Empty Jupiter execute response")
+            val error = e.body?.let { runCatching { AppJson.parseToJsonElement(it) }.getOrNull() }.asObject()
+            return ExecuteResult(
+                status = "Failed",
+                signature = error.str("signature"),
+                code = error.int("code"),
+                error = error.str("error"),
+                inputAmountResult = null,
+                outputAmountResult = null,
+                transportError = e.kind,
+            )
+        } ?: return ExecuteResult("Failed", null, null, null, null, null, ApiException.Kind.BAD_RESPONSE)
         return ExecuteResult(
             status = o.str("status"),
             signature = o.str("signature"),
