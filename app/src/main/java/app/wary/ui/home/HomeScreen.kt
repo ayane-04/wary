@@ -3,6 +3,8 @@ package app.wary.ui.home
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -33,6 +35,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -51,6 +54,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.wary.core.Format
+import app.wary.core.SampleTokens
 import app.wary.data.cg.Pool
 import app.wary.data.cg.SearchHit
 import app.wary.data.store.RecentCheck
@@ -117,6 +121,7 @@ fun HomeScreen(navigator: Navigator) {
                     onSubmit = { focus.clearFocus(); vm.submit() },
                     onPasted = { text -> focus.clearFocus(); vm.submit(text) },
                     onScan = navigator::scan,
+                    onSample = { mint -> focus.clearFocus(); navigator.report(mint) },
                 )
             }
             if (state.choices.isNotEmpty()) {
@@ -159,6 +164,7 @@ fun HomeScreen(navigator: Navigator) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun SearchCard(
     input: String,
@@ -168,6 +174,7 @@ private fun SearchCard(
     onSubmit: () -> Unit,
     onPasted: (String) -> Unit,
     onScan: () -> Unit,
+    onSample: (String) -> Unit,
 ) {
     val clipboard = LocalClipboard.current
     val context = LocalContext.current
@@ -219,6 +226,16 @@ private fun SearchCard(
                     Icon(Icons.Rounded.QrCodeScanner, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text("Scan QR")
+                }
+            }
+            Spacer(Modifier.height(6.dp))
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("Try", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                SampleTokens.ALL.forEach { sample ->
+                    SuggestionChip(onClick = { onSample(sample.mint) }, label = { Text(sample.symbol) })
                 }
             }
         }
